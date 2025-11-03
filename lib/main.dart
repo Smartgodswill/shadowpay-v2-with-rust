@@ -4,7 +4,7 @@ import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:ratel_wallet/rust_bridge.dart';
 import 'package:ratel_wallet/screens/introscreen.dart';
-import 'package:ratel_wallet/services/walletserviceprovider.dart'; // your Rust FFI bridge
+import 'package:ratel_wallet/services/bitcoinwalletserviceprovider.dart'; // your Rust FFI bridge
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

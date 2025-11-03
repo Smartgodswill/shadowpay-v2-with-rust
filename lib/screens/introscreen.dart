@@ -5,9 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
-import 'package:ratel_wallet/screens/createdifferrntwallet.dart';
-import 'package:ratel_wallet/screens/seedphrasescreen.dart';
-import 'package:ratel_wallet/services/walletserviceprovider.dart';
+import 'package:ratel_wallet/screens/differentwalletscreen.dart';
+import 'package:ratel_wallet/services/bitcoinwalletserviceprovider.dart';
 import 'package:ratel_wallet/theme/colors.dart';
 
 class Introscreen extends StatefulWidget {
@@ -18,7 +17,7 @@ class Introscreen extends StatefulWidget {
 }
 
 class _IntroscreenState extends State<Introscreen> {
-  final String fullText = "Secure.Private.\nBitcoin made easy.";
+  final String fullText = "ShadowPay.Wallet\nBitcoin made easy.";
   int visibleChars = 0;
   Timer? _timer;
 
@@ -58,35 +57,35 @@ class _IntroscreenState extends State<Introscreen> {
           children: [
             const SizedBox(height: 50),
 
-           Padding(
-  padding: const EdgeInsets.only(top: 20),
-  child: Stack(
-    alignment: Alignment.centerLeft,
-    children: [
-      // Gray blurred text underneath
-      Transform.translate(
-        offset: const Offset(0, 4), // moves it slightly down
-        child: Text(
-          'Your Bitcoin Silent payment wallet',
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.w500,
-            fontSize: 15,
-            color: Colors.grey.withOpacity(0.5), // ghost effect
-          ),
-        ),
-      ),
-      // Main green text on top
-      Text(
-        'Your Bitcoin Silent payment wallet',
-        style: GoogleFonts.poppins(
-          fontWeight: FontWeight.w500,
-          fontSize: 15,
-          color: kgreencolor,
-        ),
-      ),
-    ],
-  ),
-),
+            Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: Stack(
+                alignment: Alignment.centerLeft,
+                children: [
+                  // Gray blurred text underneath
+                  Transform.translate(
+                    offset: const Offset(0, 4), // moves it slightly down
+                    child: Text(
+                      'Your Bitcoin Silent payment wallet',
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 15,
+                        color: Colors.grey.withOpacity(0.5), // ghost effect
+                      ),
+                    ),
+                  ),
+                  // Main green text on top
+                  Text(
+                    'Your Bitcoin Silent payment wallet',
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 15,
+                      color: kgreencolor,
+                    ),
+                  ),
+                ],
+              ),
+            ),
             Stack(
               children: [
                 ImageFiltered(
@@ -191,13 +190,37 @@ class _IntroscreenState extends State<Introscreen> {
                 ),
               ],
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 40),
             Consumer<Walletprovider>(
               builder: (context, walletprovider, state) {
                 return GestureDetector(
-                  onTap: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context)=>Createdifferentwallet() ));
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        transitionDuration: const Duration(milliseconds: 500),
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            Createdifferentwallet(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                              const begin = Offset(1.0, 0.0); // from right
+                              const end = Offset.zero;
+                              const curve = Curves.easeInOut;
+
+                              var tween = Tween(
+                                begin: begin,
+                                end: end,
+                              ).chain(CurveTween(curve: curve));
+
+                              return SlideTransition(
+                                position: animation.drive(tween),
+                                child: child,
+                              );
+                            },
+                      ),
+                    );
                   },
+
                   child: Padding(
                     padding: const EdgeInsets.only(
                       top: 20,
@@ -215,7 +238,7 @@ class _IntroscreenState extends State<Introscreen> {
                         child: walletprovider.isloading
                             ? CircularProgressIndicator(color: kblackcolor)
                             : Text(
-                                'Create Wallet',
+                                'Get Started',
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 15,
@@ -230,7 +253,7 @@ class _IntroscreenState extends State<Introscreen> {
                 );
               },
             ),
-            Padding(
+            /*  Padding(
                     padding: const EdgeInsets.only(
                       top: 7,
                       left: 15,
@@ -257,7 +280,7 @@ class _IntroscreenState extends State<Introscreen> {
                               ),
                       ),
                     ),
-                  ),
+                  ),*/
           ],
         ),
       ),
@@ -265,7 +288,7 @@ class _IntroscreenState extends State<Introscreen> {
   }
 
   String _getWhitePart(String text) {
-    const whiteText = "Secure.Private.\nBitcoin";
+    const whiteText = "ShadowPay.Wallet\nBitcoin";
     if (text.length <= whiteText.length) {
       return text;
     }
@@ -273,7 +296,7 @@ class _IntroscreenState extends State<Introscreen> {
   }
 
   String _getGrayPart(String text) {
-    const whiteText = "Secure.Private.\nBitcoin";
+    const whiteText = "ShadowPay.Wallet\nBitcoin";
     if (text.length > whiteText.length) {
       return text.substring(whiteText.length);
     }
