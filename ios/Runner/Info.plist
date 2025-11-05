@@ -45,5 +45,12 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
+	<!-- ✅ Biometric authentication usage description -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>This app uses Face ID to secure access to your wallet.</string>
+	<key>NSBiometricsUsageDescription</key>
+	<string>This app uses Touch ID / Face ID to secure access to your wallet.</string>
+
 </dict>
 </plist>

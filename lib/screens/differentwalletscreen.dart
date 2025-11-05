@@ -1,9 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
 import 'package:ratel_wallet/mutliplewallet/BitcoinWallet/namebitcoinwalletscreen.dart';
+import 'package:ratel_wallet/providers/bitcoinwalletserviceprovider.dart';
 import 'package:ratel_wallet/theme/colors.dart';
 import 'package:uuid/uuid.dart';
 
@@ -20,66 +22,72 @@ class _CreatedifferentwalletState extends State<Createdifferentwallet> {
   final controller = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
-    Future<String?> _showNameDialog() async {
-      final controller = TextEditingController();
-      return showDialog<String>(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            backgroundColor: kblackcolor,
-            title: Text(
-              'Name your wallet',
-              style: GoogleFonts.poppins(color: kwhitecolor),
-            ),
-            content: TextField(
-              controller: controller,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'e.g. My BTC Wallet',
-                hintStyle: TextStyle(color: Colors.white54),
-                filled: true,
-                fillColor: Colors.black87,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide.none,
-                ),
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showLanguageDialog();
+    });
+  }
+
+  Future<void> _showLanguageDialog() async {
+    final chosenLang = await showDialog<String>(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color.fromARGB(255, 59, 57, 57),
+          title: Text(
+            'Choose your language',
+            style: GoogleFonts.poppins(color: kwhitecolor),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text('English', style: TextStyle(color: kwhitecolor)),
+                onTap: () => Navigator.pop(context, 'en'),
               ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(null),
-                child: Text(
-                  'Cancel',
-                  style: GoogleFonts.poppins(color: kgreencolor),
-                ),
+              ListTile(
+                title: Text('French', style: TextStyle(color: kwhitecolor)),
+                onTap: () => Navigator.pop(context, 'fr'),
               ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(controller.text),
-                child: Text(
-                  'Next',
-                  style: GoogleFonts.poppins(color: kgreencolor),
-                ),
+              ListTile(
+                title: Text('Spanish', style: TextStyle(color: kwhitecolor)),
+                onTap: () => Navigator.pop(context, 'es'),
               ),
             ],
-          );
-        },
-      );
-    }
+          ),
+        );
+      },
+    );
 
+    if (chosenLang != null) {
+      context.setLocale(Locale(chosenLang));
+      await _storage.write(key: 'language', value: chosenLang);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
+      
       appBar: AppBar(
+        
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
+        actions: [
+          IconButton(onPressed: _showLanguageDialog, icon: Icon(Icons.more_vert)
+          )
+        ],
         backgroundColor: kblackcolor,
         iconTheme: IconThemeData(color: kgreencolor),
         title: Text(
-          'Create New Wallet',
+          tr('intro1_text'),
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w600,
             fontSize: 18,
@@ -95,14 +103,17 @@ class _CreatedifferentwalletState extends State<Createdifferentwallet> {
           children: [
             const SizedBox(height: 30),
             Center(
-              child: Text(
-                'Pick any wallet you want to create ',
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
-                  height: 1.2,
-                  letterSpacing: 0.0,
-                  color: kwhitecolor,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 20,right: 20),
+                child: Text(
+                  tr('intro2_text'),
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    height: 1.2,
+                    letterSpacing: 0.0,
+                    color: kwhitecolor,
+                  ),
                 ),
               ),
             ),
@@ -117,7 +128,7 @@ class _CreatedifferentwalletState extends State<Createdifferentwallet> {
                     PageRouteBuilder(
                       transitionDuration: const Duration(milliseconds: 500),
                       pageBuilder: (context, animation, secondaryAnimation) =>
-                          const Namebitcoinwalletscreen(),
+                          Namebitcoinwalletscreen(type: WalletType.bitcoin),
                       transitionsBuilder:
                           (context, animation, secondaryAnimation, child) {
                             const begin = Offset(1.0, 0.0);
@@ -159,8 +170,7 @@ class _CreatedifferentwalletState extends State<Createdifferentwallet> {
                         ),
                       ),
                       Text(
-                        'Bitcoin(onchain) Wallet',
-
+                        tr('bitcoin_text'),
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
@@ -176,96 +186,176 @@ class _CreatedifferentwalletState extends State<Createdifferentwallet> {
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: customContainer(
-                60,
-                size.width * 0.8,
-                BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: kgreencolor,
-                ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CircleAvatar(
-                        backgroundImage: AssetImage('assets/lit.png'),
-                      ),
-                    ),
-                    Text(
-                      'Bitcoin(ligtening) Wallet',
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                        height: 1.2,
-                        letterSpacing: 0.0,
-                        color: kwhitecolor,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: customContainer(
-                60,
-                size.width * 0.8,
-                BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: kgreencolor,
-                ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CircleAvatar(
-                        backgroundImage: AssetImage('assets/cngn.jpg'),
-                      ),
-                    ),
-                    Text(
-                      'CNGN Wallet',
+              child: InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      transitionDuration: const Duration(milliseconds: 500),
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          Namebitcoinwalletscreen(type: WalletType.lightning),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                            const begin = Offset(1.0, 0.0);
+                            const end = Offset.zero;
+                            const curve = Curves.easeInOut;
 
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                        height: 1.2,
-                        letterSpacing: 0.0,
-                        color: kwhitecolor,
-                      ),
+                            var tween = Tween(
+                              begin: begin,
+                              end: end,
+                            ).chain(CurveTween(curve: curve));
+
+                            return SlideTransition(
+                              position: animation.drive(tween),
+                              child: child,
+                            );
+                          },
                     ),
-                  ],
+                  );
+                },
+                child: customContainer(
+                  60,
+                  size.width * 0.8,
+                  BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: kgreencolor,
+                  ),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: CircleAvatar(
+                          backgroundImage: AssetImage('assets/lit.png'),
+                        ),
+                      ),
+                      Text(
+                        tr('lgtn_text'),
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                          height: 1.2,
+                          letterSpacing: 0.0,
+                          color: kwhitecolor,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: customContainer(
-                60,
-                size.width * 0.8,
-                BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: kgreencolor,
+              child: InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      transitionDuration: const Duration(milliseconds: 500),
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          Namebitcoinwalletscreen(type: WalletType.cngn),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                            const begin = Offset(1.0, 0.0);
+                            const end = Offset.zero;
+                            const curve = Curves.easeInOut;
+
+                            var tween = Tween(
+                              begin: begin,
+                              end: end,
+                            ).chain(CurveTween(curve: curve));
+
+                            return SlideTransition(
+                              position: animation.drive(tween),
+                              child: child,
+                            );
+                          },
+                    ),
+                  );
+                },
+                child: customContainer(
+                  60,
+                  size.width * 0.8,
+                  BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: kgreencolor,
+                  ),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: CircleAvatar(
+                          backgroundImage: AssetImage('assets/cngn.jpg'),
+                        ),
+                      ),
+                      Text(
+                        tr('cngn_text'),
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                          height: 1.2,
+                          letterSpacing: 0.0,
+                          color: kwhitecolor,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CircleAvatar(
-                        backgroundColor: Colors.transparent,
-                        child: SvgPicture.asset("assets/trx.svg", height: 40),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: InkWell(
+                onTap: () {
+    Navigator.push(
+      context,
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 500),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            Namebitcoinwalletscreen(type: WalletType.trx),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(1.0, 0.0);
+          const end = Offset.zero;
+          const curve = Curves.easeInOut;
+
+          var tween = Tween(begin: begin, end: end)
+              .chain(CurveTween(curve: curve));
+
+          return SlideTransition(
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+      ),
+    );
+  },
+                child: customContainer(
+                  60,
+                  size.width * 0.8,
+                  BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: kgreencolor,
+                  ),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: CircleAvatar(
+                          backgroundColor: Colors.transparent,
+                          child: SvgPicture.asset("assets/trx.svg", height: 40),
+                        ),
                       ),
-                    ),
-                    Text(
-                      'TRX Wallet',
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                        height: 1.2,
-                        letterSpacing: 0.0,
-                        color: kwhitecolor,
+                      Text(
+                        tr('trx_text'),
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                          height: 1.2,
+                          letterSpacing: 0.0,
+                          color: kwhitecolor,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

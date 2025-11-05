@@ -1,16 +1,21 @@
-// ignore_for_file: library_private_types_in_public_api
-
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
+import 'package:ratel_wallet/authenticate/setpasscodescreen.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
-import 'package:ratel_wallet/mutliplewallet/BitcoinWallet/setpasscodescreen.dart';
+import 'package:ratel_wallet/screens/introscreen.dart';
 import 'package:ratel_wallet/theme/colors.dart';
-import 'package:ratel_wallet/screens/introscreen.dart'; // ✅ Make sure this import path is correct
 
 class VerifyMnemonicPage extends StatefulWidget {
   final String mnemonic;
-  const VerifyMnemonicPage({super.key, required this.mnemonic});
+  final String walletAddress; // Passed from previous screen
+
+  const VerifyMnemonicPage({
+    super.key,
+    required this.mnemonic,
+    required this.walletAddress,
+  });
 
   @override
   _VerifyMnemonicPageState createState() => _VerifyMnemonicPageState();
@@ -19,42 +24,79 @@ class VerifyMnemonicPage extends StatefulWidget {
 class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
   late List<TextEditingController> controllers;
   late Set<int> emptyIndices;
-  late List<String> mnemonicWords;
+  late List<String> originalMnemonicWords; // FIXED: Keep original for checks
 
   @override
   void initState() {
     super.initState();
 
-    mnemonicWords = widget.mnemonic.split(" ");
-    controllers = List.generate(
-      mnemonicWords.length,
-      (_) => TextEditingController(),
-    );
+    originalMnemonicWords = widget.mnemonic.split(" "); // FIXED: Original order (no shuffle)
+    controllers = List.generate(originalMnemonicWords.length, (_) => TextEditingController());
 
-    final random = Random();
+    // FIXED: Randomize ONLY blank positions (4 random indices)
     emptyIndices = <int>{};
+    final random = Random();
     while (emptyIndices.length < 4) {
-      emptyIndices.add(random.nextInt(mnemonicWords.length));
+      emptyIndices.add(random.nextInt(originalMnemonicWords.length));
     }
 
-    for (int i = 0; i < mnemonicWords.length; i++) {
+    // FIXED: Pre-fill non-blanks in ORIGINAL sequential order
+    for (int i = 0; i < originalMnemonicWords.length; i++) {
       if (!emptyIndices.contains(i)) {
-        controllers[i].text = mnemonicWords[i];
+        controllers[i].text = originalMnemonicWords[i];
       }
     }
   }
 
   @override
   void dispose() {
-    for (var c in controllers) {
-      c.dispose();
-    }
+    for (var c in controllers) c.dispose();
     super.dispose();
   }
 
   void navigateToIntro() {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (context) => Introscreen()),
+      MaterialPageRoute(builder: (context) => const Introscreen()),
+      (Route<dynamic> route) => false,
+    );
+  }
+
+  void _onVerifyTap() {
+    bool isCorrect = true;
+    for (int i in emptyIndices) {
+      if (controllers[i].text.trim() != originalMnemonicWords[i]) { // FIXED: Check against ORIGINAL
+        isCorrect = false;
+        break;
+      }
+    }
+
+    if (!isCorrect) {
+      showCustomSnackBar(context, tr('errors_text'));
+      // FIXED: Clear blanks for retry
+      for (int i in emptyIndices) {
+        controllers[i].clear();
+      }
+      // Optional: Add shake animation (e.g., via AnimationController)
+      return;
+    }
+
+    showCustomSnackBar(context, tr('verify_1_text'));
+
+    Navigator.of(context).pushAndRemoveUntil(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 600),
+        pageBuilder: (_, __, ___) => SetBitcoinWalletPassCodeScreen(
+          walletAddress: widget.walletAddress,
+        ),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          final tween = Tween(begin: const Offset(0.0, 1.0), end: Offset.zero)
+              .chain(CurveTween(curve: Curves.easeInOut));
+          return SlideTransition(
+            position: animation.drive(tween),
+            child: FadeTransition(opacity: animation, child: child),
+          );
+        },
+      ),
       (Route<dynamic> route) => false,
     );
   }
@@ -63,10 +105,10 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return WillPopScope(
-      onWillPop: () async {
-        navigateToIntro(); // Handle phone back button
-        return false; // Prevent default pop
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) {
+        if (!didPop) navigateToIntro();
       },
       child: Scaffold(
         appBar: AppBar(
@@ -75,7 +117,7 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
           iconTheme: IconThemeData(color: kgreencolor),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios_new),
-            onPressed: navigateToIntro, // Handle top-left back arrow
+            onPressed: navigateToIntro,
           ),
         ),
         backgroundColor: kblackcolor,
@@ -87,18 +129,18 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
               children: [
                 const SizedBox(height: 20),
                 Text(
-                  'Verify the seed phrase you saved',
-                  style: GoogleFonts.poppins(
+                  tr('verifytextheader_1'),
+                  style: TextStyle( // FIXED: Fallback—no GoogleFonts
                     fontWeight: FontWeight.w500,
                     fontSize: 17,
                     color: kwhitecolor,
                   ),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
-                  ' Please fill in the missing words to verify you actually kept it somewhere secured.',
-                  style: GoogleFonts.poppins(
+                  tr('verifytextheader_2'),
+                  style: TextStyle( // FIXED: Fallback
                     fontWeight: FontWeight.w500,
                     fontSize: 15,
                     color: kgreycolor,
@@ -116,17 +158,15 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
                       child: GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: mnemonicWords.length,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisSpacing: 2,
-                              mainAxisSpacing: 8,
-                              childAspectRatio: 3,
-                              crossAxisCount: 2,
-                            ),
+                        itemCount: originalMnemonicWords.length, // FIXED: Use original length
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisSpacing: 2,
+                          mainAxisSpacing: 8,
+                          childAspectRatio: 3,
+                          crossAxisCount: 2,
+                        ),
                         itemBuilder: (context, index) {
                           final isEmpty = emptyIndices.contains(index);
-
                           return Padding(
                             padding: const EdgeInsets.all(6.0),
                             child: Container(
@@ -148,8 +188,8 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
                                 children: [
                                   const SizedBox(width: 12),
                                   Text(
-                                    "${index + 1}",
-                                    style: TextStyle(
+                                    "${index + 1}", // FIXED: Sequential numbers (1-12)
+                                    style:  TextStyle(
                                       color: kwhitecolor,
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
@@ -162,15 +202,24 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
                                       readOnly: !isEmpty,
                                       decoration: const InputDecoration(
                                         border: InputBorder.none,
-                                        contentPadding: EdgeInsets.only(
-                                          left: 10,
-                                        ),
+                                        contentPadding: EdgeInsets.only(left: 10),
                                       ),
-                                      style: TextStyle(
+                                      style:  TextStyle(
                                         color: kwhitecolor,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16,
                                       ),
+                                      onSubmitted: (value) {
+                                        // FIXED: Auto-advance to next blank
+                                        if (isEmpty) {
+                                          final nextBlank = emptyIndices
+                                              .where((idx) => idx > index)
+                                              .firstOrNull;
+                                          if (nextBlank != null) {
+                                            FocusScope.of(context).nextFocus();
+                                          }
+                                        }
+                                      },
                                     ),
                                   ),
                                 ],
@@ -182,72 +231,9 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 89),
                 InkWell(
-                  onTap: () {
-                    bool isCorrect = true;
-
-                    for (int i in emptyIndices) {
-                      if (controllers[i].text.trim() != mnemonicWords[i]) {
-                        isCorrect = false;
-                        break;
-                      }
-                    }
-
-                    if (isCorrect) {
-                      showCustomSnackBar(
-                        context,
-                        "Mnemonic verified successfully!",
-                      );
-                      if (isCorrect) {
-                        showCustomSnackBar(
-                          context,
-                          "Mnemonic verified successfully!",
-                        );
-
-                        Future.delayed(const Duration(milliseconds: 800), () {
-                          Navigator.of(context).pushAndRemoveUntil(
-                            PageRouteBuilder(
-                              transitionDuration: const Duration(
-                                milliseconds: 600,
-                              ),
-                              pageBuilder:
-                                  (context, animation, secondaryAnimation) =>
-                                      const SetBitcoinWalletPassCodeScreen(),
-                              transitionsBuilder:
-                                  (
-                                    context,
-                                    animation,
-                                    secondaryAnimation,
-                                    child,
-                                  ) {
-                                    final tween =
-                                        Tween(
-                                          begin: const Offset(0.0, 1.0),
-                                          end: Offset.zero,
-                                        ).chain(
-                                          CurveTween(curve: Curves.easeInOut),
-                                        );
-                                    return SlideTransition(
-                                      position: animation.drive(tween),
-                                      child: FadeTransition(
-                                        opacity: animation,
-                                        child: child,
-                                      ),
-                                    );
-                                  },
-                            ),
-                            (Route<dynamic> route) => false,
-                          );
-                        });
-                      }
-                    } else {
-                      showCustomSnackBar(
-                        context,
-                        "Some words are incorrect, try again.",
-                      );
-                    }
-                  },
+                  onTap: _onVerifyTap,
                   child: customContainer(
                     45,
                     size.width * 0.8,
@@ -255,10 +241,10 @@ class _VerifyMnemonicPageState extends State<VerifyMnemonicPage> {
                       color: kgreencolor,
                       borderRadius: BorderRadius.circular(25),
                     ),
-                    const Center(
+                    Center(
                       child: Text(
-                        'Verify',
-                        style: TextStyle(
+                        tr('verifytext'),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

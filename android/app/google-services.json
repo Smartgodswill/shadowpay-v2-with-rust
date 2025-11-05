@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "579476957809",
+    "project_id": "shadowpaywallet",
+    "storage_bucket": "shadowpaywallet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579476957809:android:55a853e9c5aba436ed09d0",
+        "android_client_info": {
+          "package_name": "com.example.ratel_wallet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAw8uwP6MrynYEL4-vRc7X9khdEBsqoNpI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

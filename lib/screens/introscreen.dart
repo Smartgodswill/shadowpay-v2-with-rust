@@ -6,7 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
 import 'package:ratel_wallet/screens/differentwalletscreen.dart';
-import 'package:ratel_wallet/services/bitcoinwalletserviceprovider.dart';
+import 'package:ratel_wallet/providers/bitcoinwalletserviceprovider.dart';
 import 'package:ratel_wallet/theme/colors.dart';
 
 class Introscreen extends StatefulWidget {
@@ -191,9 +191,8 @@ class _IntroscreenState extends State<Introscreen> {
               ],
             ),
             SizedBox(height: 40),
-            Consumer<Walletprovider>(
-              builder: (context, walletprovider, state) {
-                return GestureDetector(
+            
+               GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
@@ -203,7 +202,7 @@ class _IntroscreenState extends State<Introscreen> {
                             Createdifferentwallet(),
                         transitionsBuilder:
                             (context, animation, secondaryAnimation, child) {
-                              const begin = Offset(1.0, 0.0); // from right
+                              const begin = Offset(1.0, 0.0); 
                               const end = Offset.zero;
                               const curve = Curves.easeInOut;
 
@@ -235,9 +234,7 @@ class _IntroscreenState extends State<Introscreen> {
                         color: kgreencolor,
                       ),
                       Center(
-                        child: walletprovider.isloading
-                            ? CircularProgressIndicator(color: kblackcolor)
-                            : Text(
+                        child: Text(
                                 'Get Started',
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w600,
@@ -250,9 +247,9 @@ class _IntroscreenState extends State<Introscreen> {
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                )
+          ])));
+             
             /*  Padding(
                     padding: const EdgeInsets.only(
                       top: 7,
@@ -281,11 +278,10 @@ class _IntroscreenState extends State<Introscreen> {
                       ),
                     ),
                   ),*/
-          ],
-        ),
-      ),
-    );
-  }
+          
+        
+}
+  
 
   String _getWhitePart(String text) {
     const whiteText = "ShadowPay.Wallet\nBitcoin";

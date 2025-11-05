@@ -1,19 +1,42 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:bdk_flutter/bdk_flutter.dart';
-import 'package:provider/provider.dart';
-import 'package:ratel_wallet/rust_bridge.dart';
-import 'package:ratel_wallet/screens/introscreen.dart';
-import 'package:ratel_wallet/services/bitcoinwalletserviceprovider.dart'; // your Rust FFI bridge
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ratel_wallet/bloc/statemanagement/walletAuth/bloc/wallet_auth_bloc.dart';
+import 'package:ratel_wallet/bloc/statemanagement/walletcreation/createbitcoinwalllet_bloc.dart';
+import 'package:ratel_wallet/rust_bridgecreationwallet.dart';
+import 'package:ratel_wallet/screens/landingscreen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(  MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => Walletprovider()),
-      ],
-      child: const MyApp(),
-    ),);
+  await EasyLocalization.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final spWallet = SpWallet();
+  final selectedLang = 'en';
+  runApp(
+    EasyLocalization(
+      supportedLocales: [Locale('en'), Locale('fr'), Locale('es')],
+      path: 'lib/l10n',
+      fallbackLocale: Locale('en'),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => CreatebitcoinwallletBloc(spWallet, selectedLang),
+          ),
+          BlocProvider(
+            create: (_) => WalletAuthBloc(spWallet,selectedLang)
+          ),
+        ],
+        child: const MyApp(),
+      ),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -24,6 +47,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Silent Payment Wallet',
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
@@ -43,7 +69,6 @@ class _WalletHomeState extends State<WalletHome> {
   @override
   void initState() {
     super.initState();
-   // _createWallet();
   }
 
   /*Future<void> _createWallet() async {
@@ -94,8 +119,8 @@ class _WalletHomeState extends State<WalletHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Introscreen()
-      
+      body: LandingScreen(),
+
       /*Center(
         child: _isLoading
             ? const CircularProgressIndicator()
