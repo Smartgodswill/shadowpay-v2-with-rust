@@ -21,6 +21,19 @@ typedef SpGenerateSilentAddressDart = Pointer<Utf8> Function(
   int,
 );
 
+// NEW: FFI for scanning received SP outputs (from Rust sp_scan_for_received_outputs)
+typedef SpScanForReceivedOutputsNative = Pointer<Utf8> Function(
+  Pointer<Utf8>, // scan_priv_hex
+  Pointer<Utf8>, // spend_pub_hex
+  Pointer<Utf8>, // outputs_json (array of UTXOs)
+);
+
+typedef SpScanForReceivedOutputsDart = Pointer<Utf8> Function(
+  Pointer<Utf8>,
+  Pointer<Utf8>,
+  Pointer<Utf8>,
+);
+
 typedef SpFreeStringNative = Void Function(Pointer<Utf8>);
 typedef SpFreeStringDart = void Function(Pointer<Utf8>);
 
@@ -34,6 +47,8 @@ class SpWallet {
   SpWallet() {
     if (Platform.isAndroid) {
       _lib = DynamicLibrary.open('libsp_wallet.so');
+    } else if (Platform.isIOS) {
+      _lib = DynamicLibrary.open('libsp_wallet.dylib');
     } else if (Platform.isMacOS) {
       _lib = DynamicLibrary.open('libsp_wallet.dylib');
     } else if (Platform.isLinux) {
@@ -59,11 +74,18 @@ class SpWallet {
     String passphrase = "",
     bool isTestnet = false,
   }) {
+    // VALIDATION: Check mnemonic length (BIP39)
+    final words = mnemonic.trim().split(' ');
+    if (![12, 18, 24].contains(words.length)) {
+      throw Exception('Invalid mnemonic length: must be 12, 18, or 24 words');
+    }
+
     final mnemonicPtr = mnemonic.toNativeUtf8();
     final spendPtr = spendPath.toNativeUtf8();
     final scanPtr = scanPath.toNativeUtf8();
     final passPtr = passphrase.toNativeUtf8();
 
+    // FIXED: Declare resultPtr here
     final resultPtr = _generateSilentAddress(
       mnemonicPtr,
       spendPtr,
@@ -85,7 +107,12 @@ class SpWallet {
     final resultString = resultPtr.toDartString();
     _freeString(resultPtr);
 
-    return jsonDecode(resultString);
+    final result = jsonDecode(resultString);
+    if (result['error'] != null) {
+      throw Exception(result['error']);
+    }
+
+    return result;
   }
 
   // FIXED: Add retry logic for Electrum init
@@ -298,6 +325,43 @@ class SpWallet {
       "transaction_history": txList,
     };
   }
+
+
+
+  String sp_scan_for_received_outputs({
+  required String scanPrivHex,
+  required String spendPubHex,
+  required String outputsJson, // JSON array: [{"ephemeral_pub": "02...", "output_pubkey": "03..."}, ...]
+}) {
+  final scanPtr = scanPrivHex.toNativeUtf8();
+  final spendPtr = spendPubHex.toNativeUtf8();
+  final outputsPtr = outputsJson.toNativeUtf8();
+
+  final scanFunc = _lib.lookupFunction<
+      SpScanForReceivedOutputsNative,
+      SpScanForReceivedOutputsDart>('sp_scan_for_received_outputs');
+
+  final resultPtr = scanFunc(scanPtr, spendPtr, outputsPtr);
+
+  malloc
+    ..free(scanPtr)
+    ..free(spendPtr)
+    ..free(outputsPtr);
+
+  if (resultPtr == nullptr) {
+    throw Exception('Failed to scan for SP outputs');
+  }
+
+  final resultString = resultPtr.toDartString();
+  _freeString(resultPtr);
+
+  final result = jsonDecode(resultString);
+  if (result['error'] != null) {
+    throw Exception(result['error']);
+  }
+
+  return jsonEncode(result); 
+}
 Future<Map<String, dynamic>> createLightningWallet({required String mnemonic}) async {
     return {
       "mnemonic": mnemonic,
