@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:ratel_wallet/bloc/statemanagement/walletAuth/bloc/wallet_auth_bloc.dart';
-import 'package:ratel_wallet/bloc/statemanagement/walletcreation/createbitcoinwalllet_bloc.dart';
+import 'package:ratel_wallet/bloc/statemanagement/walletcreation/bloc/createbitcoinwalllet_bloc.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
 import 'package:ratel_wallet/mutliplewallet/BitcoinWallet/bitcoindisplayscreen.dart';
 import 'package:ratel_wallet/mutliplewallet/BitcoinWallet/restorebitcoinwallet.dart';

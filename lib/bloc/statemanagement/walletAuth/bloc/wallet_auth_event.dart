@@ -3,10 +3,6 @@ part of 'wallet_auth_bloc.dart';
 @immutable
 sealed class WalletAuthEvent {}
 
-
-
-
-
 class LoadBitcoinWalletEvent extends WalletAuthEvent {}
 
 final class SetWalletPasscodeEvent extends WalletAuthEvent {
@@ -41,5 +37,3 @@ final class TryBiometricLoginEvent extends WalletAuthEvent {
 
   TryBiometricLoginEvent({required this.walletAddress});
 }
-
-

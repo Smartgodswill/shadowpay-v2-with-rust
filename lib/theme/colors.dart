@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 var kblackcolor = Colors.black;
 var kwhitecolor = Colors.white;
-var kgreencolor = Colors.green;
+var kgreencolor = const Color.fromARGB(255, 47, 125, 50);
 var kredcolor = Colors.red;
 var kbluecolor = Colors.blue;
 var kgreycolor = Colors.grey;

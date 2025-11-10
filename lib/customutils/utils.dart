@@ -331,6 +331,7 @@ class CustomNumericPad extends StatelessWidget {
 
 
 
+
 class BiometricService {
   final LocalAuthentication _localAuth = LocalAuthentication();
 

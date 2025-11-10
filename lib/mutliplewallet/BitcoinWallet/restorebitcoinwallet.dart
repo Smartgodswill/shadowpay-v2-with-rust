@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ratel_wallet/authenticate/setpasscodescreen.dart';
-import 'package:ratel_wallet/bloc/statemanagement/walletcreation/createbitcoinwalllet_bloc.dart';
+import 'package:ratel_wallet/bloc/statemanagement/walletcreation/bloc/createbitcoinwalllet_bloc.dart';
 import 'package:ratel_wallet/customutils/utils.dart';
 import 'package:ratel_wallet/providers/bitcoinwalletserviceprovider.dart';
 import 'package:ratel_wallet/theme/colors.dart';

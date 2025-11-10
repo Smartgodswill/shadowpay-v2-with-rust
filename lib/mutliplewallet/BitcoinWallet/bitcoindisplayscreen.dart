@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart'; // Keep if you want optional BL
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:ratel_wallet/bloc/statemanagement/walletAuth/bloc/wallet_auth_bloc.dart'; // Optional now
-import 'package:ratel_wallet/bloc/statemanagement/walletcreation/createbitcoinwalllet_bloc.dart'; // For creation state
 import 'package:ratel_wallet/customutils/utils.dart';
 import 'package:ratel_wallet/models/userdatamodels.dart';
 import 'package:ratel_wallet/mutliplewallet/BitcoinWallet/verifyphrasescreen.dart';

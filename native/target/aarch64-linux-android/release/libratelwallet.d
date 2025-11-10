@@ -1,0 +1,1 @@
+/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/libratelwallet.so: /Users/irene/ratel_wallet/native/src/api.rs /Users/irene/ratel_wallet/native/src/bridge_generated.io.rs /Users/irene/ratel_wallet/native/src/bridge_generated.rs /Users/irene/ratel_wallet/native/src/lib.rs

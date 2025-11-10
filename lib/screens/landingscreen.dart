@@ -14,34 +14,45 @@ import 'package:ratel_wallet/theme/colors.dart';
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key});
   static Future<Usersdatamodels?> _loadWallet() async {
-    final _secureStorage = const FlutterSecureStorage();
-    try {
-      final jsonString = await _secureStorage.read(key: 'userBitcoinwallet');
-      if (jsonString == null) {
-        return null; // No wallet
-      }
-      final data = jsonDecode(jsonString);
-      final mnemonic = await decryptData(data['bitcoin_mnemonic']);
-      final userWallet = Usersdatamodels(
-        mnemonic,
-        data['bitcoin_address'],
-        data['xpub_spend'],
-        data['xpub_scan'],
-        List<Map<String, dynamic>>.from(data['transaction_history'] ?? []),
-        (data['balance_sats'] ?? '0').toString(),
-        (data['sp_address'] ?? '').toString(),
-        data['network'] ?? 'testnet',
-        selectedLanguage: 'en',
-        type: WalletType.bitcoin,
-        passcode: data['passcode'],
-      );
-      return userWallet;
-    } catch (e) {
-      debugPrint('Wallet load error: $e');
-      return null;
+  final _secureStorage = const FlutterSecureStorage();
+  try {
+    final jsonString = await _secureStorage.read(key: 'userBitcoinwallet');
+    if (jsonString == null) {
+      return null; // No wallet
     }
-  }
 
+    final data = jsonDecode(jsonString);
+
+    // Decrypt sensitive data
+    final mnemonic = await decryptData(data['bitcoin_mnemonic']);
+    final scanPrivHex = data['scan_priv_encrypted'] != null
+        ? await decryptData(data['scan_priv_encrypted'])
+        : null;
+
+    final userWallet = Usersdatamodels(
+      mnemonic,
+      data['bitcoin_address'],
+      data['xpub_spend'],
+      data['xpub_scan'],
+      List<Map<String, dynamic>>.from(data['transaction_history'] ?? []),
+      (data['balance_sats'] ?? 0).toString(),
+      (data['sp_address'] ?? '').toString(),
+      data['network'] ?? 'testnet',
+      selectedLanguage: 'en',
+      type: WalletType.bitcoin,
+      passcode: data['passcode'],
+
+      // CRITICAL: Restore Silent Payment keys
+      scanPrivHex: scanPrivHex,
+      spendPubHex: data['spend_pub_hex'],  // CORRECT
+    );
+
+    return userWallet;
+  } catch (e) {
+    debugPrint('Wallet load error: $e');
+    return null;
+  }
+}
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Usersdatamodels?>(

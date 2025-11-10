@@ -88,7 +88,9 @@ class WalletData {
   }
 }
 
-
+/* --------------------------------------------------------------
+   Usersdatamodels – now with Silent-Payments scanning keys
+   -------------------------------------------------------------- */
 class Usersdatamodels {
   final String network;
   final String mnemonic;
@@ -100,7 +102,11 @@ class Usersdatamodels {
   final String bitcoin_bal;
   final String? passcode;
   final String selectedLanguage;
-  final WalletType type; // ✅ Added WalletType field
+  final WalletType type;
+
+  // ---- NEW: keys required for sp_scan_for_received_outputs ----
+  final String? scanPrivHex;   // from Rust → "scan_priv"
+  final String? spendPubHex;   // from Rust → "internal_pubkey"
 
   Usersdatamodels(
     this.mnemonic,
@@ -113,7 +119,9 @@ class Usersdatamodels {
     this.network, {
     this.passcode,
     this.selectedLanguage = 'en',
-    required this.type, // ✅ Required WalletType
+    required this.type,
+    this.scanPrivHex,
+    this.spendPubHex,
   });
 
   Usersdatamodels copyWith({
@@ -127,7 +135,9 @@ class Usersdatamodels {
     String? network,
     String? passcode,
     String? selectedLanguage,
-    WalletType? type, // ✅ Added WalletType to copyWith
+    WalletType? type,
+    String? scanPrivHex,
+    String? spendPubHex,
   }) {
     return Usersdatamodels(
       mnemonic ?? this.mnemonic,
@@ -140,11 +150,12 @@ class Usersdatamodels {
       network ?? this.network,
       passcode: passcode ?? this.passcode,
       selectedLanguage: selectedLanguage ?? this.selectedLanguage,
-      type: type ?? this.type, // ✅ Preserve or replace type
+      type: type ?? this.type,
+      scanPrivHex: scanPrivHex ?? this.scanPrivHex,
+      spendPubHex: spendPubHex ?? this.spendPubHex,
     );
   }
 
-  /// Converts to Map (used for saving to secure storage)
   Map<String, dynamic> toJson() {
     return {
       'mnemonic': mnemonic,
@@ -157,7 +168,9 @@ class Usersdatamodels {
       'network': network,
       'passcode': passcode,
       'selectedLanguage': selectedLanguage,
-      'type': type.name, // ✅ Save WalletType as string
+      'type': type.name,
+      'scan_priv': scanPrivHex,   // persisted for scanning
+      'spend_pub': spendPubHex,   // persisted for scanning
     };
   }
 
@@ -179,7 +192,9 @@ class Usersdatamodels {
       map['network'] as String,
       passcode: map['passcode']?.toString(),
       selectedLanguage: map['selectedLanguage']?.toString() ?? 'en',
-      type: WalletTypeExtension.fromString(map['type']?.toString() ?? 'bitcoin'), // ✅ Restore type
+      type: WalletTypeExtension.fromString(map['type']?.toString() ?? 'bitcoin'),
+      scanPrivHex: map['scan_priv']?.toString(),
+      spendPubHex: map['spend_pub']?.toString(),
     );
   }
 
@@ -189,7 +204,13 @@ class Usersdatamodels {
 
   @override
   String toString() {
-    return 'Usersdatamodels(address: $bitcoin_address, balance: $bitcoin_bal, passcode: $passcode, language: $selectedLanguage, type: ${type.name})';
+    return 'Usersdatamodels('
+        'btc: $bitcoin_address, '
+        'sp: $sp_address, '
+        'bal: $bitcoin_bal, '
+        'scanPriv: ${scanPrivHex != null}, '
+        'spendPub: ${spendPubHex != null}, '
+        'type: ${type.name})';
   }
 
   @override
@@ -201,9 +222,12 @@ class Usersdatamodels {
         other.bitcoin_internaldescriptor == bitcoin_internaldescriptor &&
         listEquals(other.bitcoin_transactions_history, bitcoin_transactions_history) &&
         other.bitcoin_bal == bitcoin_bal &&
+        other.sp_address == sp_address &&
         other.passcode == passcode &&
         other.selectedLanguage == selectedLanguage &&
-        other.type == type; // ✅ Compare type
+        other.type == type &&
+        other.scanPrivHex == scanPrivHex &&
+        other.spendPubHex == spendPubHex;
   }
 
   @override
@@ -214,8 +238,11 @@ class Usersdatamodels {
         bitcoin_internaldescriptor.hashCode ^
         bitcoin_transactions_history.hashCode ^
         bitcoin_bal.hashCode ^
+        sp_address.hashCode ^
         (passcode?.hashCode ?? 0) ^
         selectedLanguage.hashCode ^
-        type.hashCode; // ✅ Include type
+        type.hashCode ^
+        (scanPrivHex?.hashCode ?? 0) ^
+        (spendPubHex?.hashCode ?? 0);
   }
 }

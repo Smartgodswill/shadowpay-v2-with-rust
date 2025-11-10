@@ -1,13 +1,32 @@
+import 'dart:ffi';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ratel_wallet/bloc/statemanagement/walletAuth/bloc/wallet_auth_bloc.dart';
-import 'package:ratel_wallet/bloc/statemanagement/walletcreation/createbitcoinwalllet_bloc.dart';
-import 'package:ratel_wallet/rust_bridgecreationwallet.dart';
+import 'package:ratel_wallet/bloc/statemanagement/walletcreation/bloc/createbitcoinwalllet_bloc.dart';
+import 'package:ratel_wallet/rust_bridgecreationwallet.dart'; // Assuming this is still needed; remove if unused
 import 'package:ratel_wallet/screens/landingscreen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'bridge_generated.dart'; // Or 'bridge/bridge_generated.dart' if in subfolder
+import 'bridge_definition.dart'; // Same for definition
+import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+
+ExternalLibrary? dylib;
+late final Ratelwallet api;
+
+void initBridge() {
+  if (Platform.isAndroid) {
+    dylib = DynamicLibrary.open("libratelwallet.so");
+  } else if (Platform.isIOS) {
+    dylib = DynamicLibrary.process();
+  }
+
+  api = RatelwalletImpl(dylib!);
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,30 +36,44 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  final spWallet = SpWallet();
-  final selectedLang = 'en';
+
+  initBridge();
+
+  // Test the Rust bridge (async, so await it)
+  String rustGreeting = 'Fallback: Not loaded';
+  try {
+    rustGreeting = await api.greetingFromRust(); // Fixed method name (no 's')
+    print('✅ Flutter-Rust Test: $rustGreeting'); // Should print "Hello World"
+  } catch (e) {
+    print('❌ Rust bridge test failed: $e');
+  }
+  //final spWallet = SpWallet();
+  //final selectedLang = 'en';
+
   runApp(
     EasyLocalization(
       supportedLocales: [Locale('en'), Locale('fr'), Locale('es')],
       path: 'lib/l10n',
       fallbackLocale: Locale('en'),
-      child: MultiBlocProvider(
+      child: MyApp(greeting: rustGreeting)
+     /* MultiBlocProvider(
         providers: [
-          BlocProvider(
-            create: (_) => CreatebitcoinwallletBloc(spWallet, selectedLang),
+        //  BlocProvider(
+        //    create: (_) => CreatebitcoinwallletBloc(null, selectedLang),
           ),
-          BlocProvider(
-            create: (_) => WalletAuthBloc(spWallet,selectedLang)
-          ),
+          BlocProvider(create: (_) => WalletAuthBloc(spWallet, selectedLang)),
         ],
-        child: const MyApp(),
-      ),
+        child: MyApp(
+          greeting: rustGreeting,
+        ), // Pass the result to the app if needed
+      ),*/
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final String greeting;
+  const MyApp({super.key, required this.greeting});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +86,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const WalletHome(),
+      home: SizedBox(),
     );
   }
 }
@@ -69,6 +102,7 @@ class _WalletHomeState extends State<WalletHome> {
   @override
   void initState() {
     super.initState();
+    // Optional: Retest or init wallet here if needed
   }
 
   /*Future<void> _createWallet() async {
