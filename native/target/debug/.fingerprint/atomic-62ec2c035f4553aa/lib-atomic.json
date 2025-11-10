@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"default\", \"fallback\"]","declared_features":"[\"default\", \"fallback\", \"nightly\", \"std\"]","target":5930997309747780589,"profile":8276155916380437441,"path":9608407985090419719,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/atomic-62ec2c035f4553aa/dep-lib-atomic","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:0ac37e857abd184eb7dc2d072867df15fdc0018babf7a79d1cc9b47356936700
+size 416

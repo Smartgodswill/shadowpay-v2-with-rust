@@ -1,7 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/rand_chacha-a2d816fe5899bc7e.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/chacha.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/guts.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/librand_chacha-a2d816fe5899bc7e.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/chacha.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/guts.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/chacha.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.3.1/src/guts.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:9840c7632a685ee1a87279d04a876b5e3f812c795cb318a55ef1f93db9eac80a
+size 1045

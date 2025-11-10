@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/secp256k1-sys-9b12c19de920cc45/build_script_build-9b12c19de920cc45.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/secp256k1-sys-0.8.2/build.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/secp256k1-sys-9b12c19de920cc45/build_script_build-9b12c19de920cc45: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/secp256k1-sys-0.8.2/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/secp256k1-sys-0.8.2/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:dc9dd02236be01068fce72930f923d3cfdb946864769942ae8cf54ce899cbf4e
+size 530

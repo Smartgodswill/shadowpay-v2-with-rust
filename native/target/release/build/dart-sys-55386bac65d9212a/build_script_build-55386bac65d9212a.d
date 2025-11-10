@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/release/build/dart-sys-55386bac65d9212a/build_script_build-55386bac65d9212a.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/build.rs
-
-/Users/irene/ratel_wallet/native/target/release/build/dart-sys-55386bac65d9212a/build_script_build-55386bac65d9212a: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:cfe1b673b244950d77f76d4f8470ec4b8984f8420b8162727399dbebf2e71357
+size 509

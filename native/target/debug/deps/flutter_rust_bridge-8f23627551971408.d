@@ -1,13 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/flutter_rust_bridge-8f23627551971408.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/mod.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/io.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/thread.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/handler.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/macros.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/into_into_dart.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/rust2dart.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/support.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libflutter_rust_bridge-8f23627551971408.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/mod.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/io.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/thread.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/handler.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/macros.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/into_into_dart.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/rust2dart.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/support.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/mod.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/ffi/io.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/thread.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/handler.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/macros.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/into_into_dart.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/rust2dart.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge-1.80.1/src/support.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:007826af42730700a1efa110f986a35b96e180d6d41f92f4745294932d9261b9
+size 3122

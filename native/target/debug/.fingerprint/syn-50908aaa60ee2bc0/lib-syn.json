@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"clone-impls\", \"default\", \"derive\", \"full\", \"parsing\", \"printing\", \"proc-macro\"]","declared_features":"[\"clone-impls\", \"default\", \"derive\", \"extra-traits\", \"fold\", \"full\", \"parsing\", \"printing\", \"proc-macro\", \"test\", \"visit\", \"visit-mut\"]","target":9442126953582868550,"profile":3033921117576893,"path":17663360611219059161,"deps":[[1548027836057496652,"unicode_ident",false,3029083511883331431],[9869581871423326951,"quote",false,3626930233360524387],[14285738760999836560,"proc_macro2",false,5991598655729266700]],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/syn-50908aaa60ee2bc0/dep-lib-syn","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:06b95f7fe9ce4a95571da4cd459ac9b8715e27f1314619c76ab7a549f460536b
+size 768

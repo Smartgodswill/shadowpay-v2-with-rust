@@ -1,13 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/unicode_normalization-4c6dae1a53afbe15.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/decompose.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lookups.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/normalize.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/perfect_hash.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/recompose.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/quick_check.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/stream_safe.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/tables.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libunicode_normalization-4c6dae1a53afbe15.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/decompose.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lookups.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/normalize.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/perfect_hash.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/recompose.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/quick_check.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/stream_safe.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/tables.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/decompose.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/lookups.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/normalize.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/perfect_hash.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/recompose.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/quick_check.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/stream_safe.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.9/src/tables.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:cce410b7671653307634931a14495c13df73cf68a73e105167ca3773bc6716bc
+size 3189

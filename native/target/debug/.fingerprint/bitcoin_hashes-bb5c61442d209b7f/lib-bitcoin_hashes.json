@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"alloc\", \"core2\", \"default\", \"schemars\", \"serde\", \"serde-std\", \"std\", \"unstable\"]","target":15023698632757279991,"profile":8276155916380437441,"path":5724804970237981690,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/bitcoin_hashes-bb5c61442d209b7f/dep-lib-bitcoin_hashes","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:425b5c82ec02954ae6971e16cddb4635dfdd182938652ef3c2c44f2ebcca42eb
+size 457

@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/ratelwallet-b1fbef3ed78e2564.d: src/main.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libratelwallet-b1fbef3ed78e2564.rmeta: src/main.rs
-
-src/main.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:fa306b78cfd1ed86fe2ff909cbfcfaa13a71c93824bcc9812af281d24c7170a0
+size 212

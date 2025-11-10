@@ -1,11 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/parking_lot_core-55b470161fc297a3.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/parking_lot.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/spinwait.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/mod.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/util.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/word_lock.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/unix.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libparking_lot_core-55b470161fc297a3.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/parking_lot.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/spinwait.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/mod.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/util.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/word_lock.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/unix.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/parking_lot.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/spinwait.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/mod.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/util.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/word_lock.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.8.6/src/thread_parker/unix.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:6706f7687b5ddf7b001ee8bd93b0036ea69194f467d1dd0eef144308e93f48d2
+size 2439

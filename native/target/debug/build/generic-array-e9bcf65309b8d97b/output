@@ -1,4 +1,3 @@
-cargo:rustc-cfg=relaxed_coherence
-cargo:rustc-check-cfg=cfg(ga_is_deprecated)
-cargo:rustc-cfg=ga_is_deprecated
-cargo:warning=generic-array 0.14 is deprecated; please upgrade to generic-array 1.x
+version https://git-lfs.github.com/spec/v1
+oid sha256:673b80bea407ededa87193fd42266fcdb8e4a921fe656916fd958ae0d88f605e
+size 195

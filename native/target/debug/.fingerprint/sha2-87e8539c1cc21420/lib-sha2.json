@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"default\", \"std\"]","declared_features":"[\"asm\", \"asm-aarch64\", \"compress\", \"default\", \"force-soft\", \"force-soft-compact\", \"loongarch64_asm\", \"oid\", \"sha2-asm\", \"std\"]","target":9593554856174113207,"profile":8276155916380437441,"path":454848879605696796,"deps":[[7667230146095136825,"cfg_if",false,12931962517341156304],[17475753849556516473,"digest",false,16289789721064225345],[17620084158052398167,"cpufeatures",false,15143021332316783129]],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/sha2-87e8539c1cc21420/dep-lib-sha2","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:663903747d964dfad468a1f624a5815c2f7842171a75632ab88a9af5da2c6ccf
+size 683

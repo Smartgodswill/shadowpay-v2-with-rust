@@ -1,7 +1,3 @@
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/dart_sys-03e5d45c6bc3d13f.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/libdart_sys-03e5d45c6bc3d13f.rlib: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/libdart_sys-03e5d45c6bc3d13f.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/src/lib.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/dart-sys-4.1.5/src/lib.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:70b0b67b5705c699b1aaa7a9fc40947aa1f6b8e38fe01c2bb6f2060fc9a2b548
+size 697

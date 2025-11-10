@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/maybe_uninit-848bae0c9a9b6fe2.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/maybe-uninit-2.0.0/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libmaybe_uninit-848bae0c9a9b6fe2.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/maybe-uninit-2.0.0/src/lib.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/maybe-uninit-2.0.0/src/lib.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:adcb60ec0fbfb786a2b4b1a00f1d07d02dd42080309537e47c54945236e5813d
+size 466

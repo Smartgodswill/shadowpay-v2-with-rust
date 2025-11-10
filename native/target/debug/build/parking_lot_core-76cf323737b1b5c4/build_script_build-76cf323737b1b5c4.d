@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/parking_lot_core-76cf323737b1b5c4/build_script_build-76cf323737b1b5c4.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.9.12/build.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/parking_lot_core-76cf323737b1b5c4/build_script_build-76cf323737b1b5c4: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.9.12/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.9.12/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:a8031ecb37788387274ade7e08d8b22c618e98ece5480a0e2d68fe33d5529c96
+size 548

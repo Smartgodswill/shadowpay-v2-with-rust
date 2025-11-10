@@ -1,2 +1,3 @@
-cargo:rustc-cfg=rust_v_1_46
-cargo:rustc-cfg=rust_v_1_57
+version https://git-lfs.github.com/spec/v1
+oid sha256:0334b280420544ee0e347acb185428a70a377ddc37d9b49433c3761d6ac3ca07
+size 56

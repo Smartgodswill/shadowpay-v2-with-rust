@@ -1,9 +1,3 @@
-/Users/irene/ratel_wallet/native/target/release/deps/find_msvc_tools-5d67604ae36d3a44.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/find_tools.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/tool.rs
-
-/Users/irene/ratel_wallet/native/target/release/deps/libfind_msvc_tools-5d67604ae36d3a44.rlib: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/find_tools.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/tool.rs
-
-/Users/irene/ratel_wallet/native/target/release/deps/libfind_msvc_tools-5d67604ae36d3a44.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/find_tools.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/tool.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/find_tools.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.4/src/tool.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:49681e5d3e5928d4e74570952dac6d0bc8c8121b0f68a1ae9bbc8582c0b53054
+size 1506

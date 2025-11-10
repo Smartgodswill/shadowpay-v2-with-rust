@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"default\", \"link\"]","declared_features":"[\"default\", \"link\", \"mac_os_10_7_support\", \"mac_os_10_8_features\"]","target":18224550799097559944,"profile":8276155916380437441,"path":17140089444245665668,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/core-foundation-sys-153d15c71b643dc1/dep-lib-core_foundation_sys","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:27f2b98e602c2fd39333a00c6b6354faa6d6e44b376a809fb5e761c8b445c350
+size 465

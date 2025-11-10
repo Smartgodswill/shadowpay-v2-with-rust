@@ -1,7 +1,3 @@
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/scopeguard-fb518af1da50af8a.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/scopeguard-1.2.0/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/libscopeguard-fb518af1da50af8a.rlib: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/scopeguard-1.2.0/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/libscopeguard-fb518af1da50af8a.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/scopeguard-1.2.0/src/lib.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/scopeguard-1.2.0/src/lib.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:9388e80b29e0aef816b22e67aba0f8608cff5dd85c00efcd5a27d472a31530b2
+size 711

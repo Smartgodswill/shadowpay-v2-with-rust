@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/anyhow-12412d1a3f61a300/build_script_build-12412d1a3f61a300.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.100/build.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/anyhow-12412d1a3f61a300/build_script_build-12412d1a3f61a300: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.100/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.100/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:266d8089c29805cbc92e44214446e50a4df25161bf1610fc3a6496f877f6d69b
+size 501

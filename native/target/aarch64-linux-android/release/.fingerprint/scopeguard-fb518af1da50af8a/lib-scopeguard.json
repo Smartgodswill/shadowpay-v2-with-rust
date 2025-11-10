@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"default\", \"use_std\"]","target":3556356971060988614,"profile":2040997289075261528,"path":11003717519745803424,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"aarch64-linux-android/release/.fingerprint/scopeguard-fb518af1da50af8a/dep-lib-scopeguard","checksum":false}}],"rustflags":[],"config":12144322667077443528,"compile_kind":6373778340919622063}
+version https://git-lfs.github.com/spec/v1
+oid sha256:7773166742c5cafd9bf54342056f99490b3d8253eb901900363ea8d5782a64d8
+size 420

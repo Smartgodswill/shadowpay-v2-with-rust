@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[]","target":10620166500288925791,"profile":18369320580169568572,"path":13561394189398163121,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/find-msvc-tools-5d67604ae36d3a44/dep-lib-find_msvc_tools","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:5a3671bcf3591747ae2668ee1d1072fb3964597c7a146c6258beadea8f00ec42
+size 367

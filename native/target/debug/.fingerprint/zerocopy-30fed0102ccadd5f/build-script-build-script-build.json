@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"simd\"]","declared_features":"[\"__internal_use_only_features_that_work_on_stable\", \"alloc\", \"derive\", \"float-nightly\", \"simd\", \"simd-nightly\", \"std\", \"zerocopy-derive\"]","target":5408242616063297496,"profile":3033921117576893,"path":15867657669715710579,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/zerocopy-30fed0102ccadd5f/dep-build-script-build-script-build","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f3c91f85df4be0fc7316258231bb283c61e0da4eec3a00f161db4557e379a8b6
+size 525

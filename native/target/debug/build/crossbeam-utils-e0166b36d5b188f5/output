@@ -1,2 +1,3 @@
-cargo:rerun-if-changed=no_atomic.rs
-cargo:rustc-check-cfg=cfg(crossbeam_no_atomic,crossbeam_sanitize_thread)
+version https://git-lfs.github.com/spec/v1
+oid sha256:cb6814e09e64fb079e8defed607f9407cb5ef09b64fd8a31d4c581164f39bac5
+size 109

@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"no-panic\"]","target":8239509073162986830,"profile":8276155916380437441,"path":5901359398624223580,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/itoa-bf0c0dc28de602be/dep-lib-itoa","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:8d6eac4516831c0bd52830ca04435fe646f37962109745d5eadf528bf5fbda31
+size 352

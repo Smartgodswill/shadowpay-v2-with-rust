@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"std\"]","declared_features":"[\"default\", \"std\", \"strict\"]","target":14936491998619034628,"profile":8276155916380437441,"path":7693222782960334841,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/bech32-3c82a93c43a2a81f/dep-lib-bech32","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:35b6212315eff0bb37913a917d16ddceeba7b4612ba88db9a29cab4f2915b7a2
+size 384

@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"default\", \"std\"]","declared_features":"[\"alloc\", \"default\", \"std\"]","target":13060062996227388079,"profile":8276155916380437441,"path":7468105945218566993,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/base64-6ccb046d7c651ba1/dep-lib-base64","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:effe448f20e8f541d431cb57eb1457c56a29423c4841eee541024d2a703834b4
+size 396

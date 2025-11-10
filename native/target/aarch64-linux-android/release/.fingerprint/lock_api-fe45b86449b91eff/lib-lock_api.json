@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"atomic_usize\", \"default\"]","declared_features":"[\"arc_lock\", \"atomic_usize\", \"default\", \"nightly\", \"owning_ref\", \"serde\"]","target":16157403318809843794,"profile":2040997289075261528,"path":14482578457642282898,"deps":[[15358414700195712381,"scopeguard",false,8175747097317304645]],"local":[{"CheckDepInfo":{"dep_info":"aarch64-linux-android/release/.fingerprint/lock_api-fe45b86449b91eff/dep-lib-lock_api","checksum":false}}],"rustflags":[],"config":12144322667077443528,"compile_kind":6373778340919622063}
+version https://git-lfs.github.com/spec/v1
+oid sha256:aaec0ef5c066954f2f7a2ac205111827cc0d2d2e6fc919b2149b15be8450581f
+size 566

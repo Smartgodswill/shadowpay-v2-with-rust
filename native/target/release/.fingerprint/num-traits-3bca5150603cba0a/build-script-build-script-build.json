@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"default\", \"i128\", \"libm\", \"std\"]","target":5408242616063297496,"profile":1369601567987815722,"path":14468847323672157019,"deps":[[13927012481677012980,"autocfg",false,5885242986464543533]],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/num-traits-3bca5150603cba0a/dep-build-script-build-script-build","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:0a53fd16b6fe43d7f88a0c263c8aa1252ec2173f8b9268b17c710da1161d0cbc
+size 470

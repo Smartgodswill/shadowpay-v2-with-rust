@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"dangerous_configuration\", \"default\", \"log\", \"logging\", \"tls12\"]","declared_features":"[\"dangerous_configuration\", \"default\", \"log\", \"logging\", \"quic\", \"read_buf\", \"rustversion\", \"secret_extraction\", \"tls12\"]","target":5408242616063297496,"profile":3033921117576893,"path":17404266008567511112,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/rustls-3417a4ae5371419c/dep-build-script-build-script-build","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:d63ce79a3977e4173ec95dc1e5e763d00fbddfecd5b952d24e95dac14487c5b6
+size 573

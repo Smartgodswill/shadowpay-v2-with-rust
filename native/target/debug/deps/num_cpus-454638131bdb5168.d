@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/num_cpus-454638131bdb5168.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num_cpus-1.17.0/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libnum_cpus-454638131bdb5168.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num_cpus-1.17.0/src/lib.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num_cpus-1.17.0/src/lib.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:52e2119eb3fa7067909f7e0d7d4e37e615fad186b94550b7ac3b3fcfa432c2d3
+size 449

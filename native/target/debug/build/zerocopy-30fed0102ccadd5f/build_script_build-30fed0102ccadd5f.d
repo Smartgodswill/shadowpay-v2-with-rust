@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/zerocopy-30fed0102ccadd5f/build_script_build-30fed0102ccadd5f.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zerocopy-0.8.27/build.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/zerocopy-30fed0102ccadd5f/build_script_build-30fed0102ccadd5f: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zerocopy-0.8.27/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zerocopy-0.8.27/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:ead3a2d105c53cb889ba9046762b5ce125cc13a98445399813aa0c1b28dbccba
+size 508

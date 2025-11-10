@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[\"alloc\", \"result\", \"std\"]","declared_features":"[\"alloc\", \"default\", \"rc\", \"result\", \"std\", \"unstable\"]","target":5408242616063297496,"profile":3033921117576893,"path":4335165427233070557,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/serde_core-b6b7f9a26cc9925f/dep-build-script-build-script-build","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:f0a5f060f7cd6234085ac5701d4a8ee545cefbf91decdc21ae4afb461008bbef
+size 461

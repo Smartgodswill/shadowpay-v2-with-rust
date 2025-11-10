@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"default\", \"i128\", \"libm\", \"std\"]","target":4278088450330190724,"profile":2040997289075261528,"path":11823566023224667051,"deps":[[5157631553186200874,"build_script_build",false,9803753626353116888]],"local":[{"CheckDepInfo":{"dep_info":"aarch64-linux-android/release/.fingerprint/num-traits-ff8992376ca6536c/dep-lib-num_traits","checksum":false}}],"rustflags":[],"config":12144322667077443528,"compile_kind":6373778340919622063}
+version https://git-lfs.github.com/spec/v1
+oid sha256:2166428d3f8cc6deadbb581ed897e370f997ce96fdd72653fdd99caeb1c9e194
+size 504

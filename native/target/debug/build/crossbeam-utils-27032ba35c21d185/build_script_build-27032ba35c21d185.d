@@ -1,9 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/crossbeam-utils-27032ba35c21d185/build_script_build-27032ba35c21d185.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/no_atomic.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build-common.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/crossbeam-utils-27032ba35c21d185/build_script_build-27032ba35c21d185: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/no_atomic.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build-common.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/no_atomic.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-utils-0.8.21/build-common.rs:
-
-# env-dep:CARGO_PKG_NAME=crossbeam-utils
+version https://git-lfs.github.com/spec/v1
+oid sha256:6e8c64d1d70a12ec8a32ca6e2ae51035a47f45bb50afc7f22af1d4785bf6882f
+size 1208

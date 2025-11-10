@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/build/bitcoin-private-d20dca00e7e0e940/build_script_build-d20dca00e7e0e940.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitcoin-private-0.1.0/build.rs
-
-/Users/irene/ratel_wallet/native/target/debug/build/bitcoin-private-d20dca00e7e0e940/build_script_build-d20dca00e7e0e940: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitcoin-private-0.1.0/build.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitcoin-private-0.1.0/build.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:4cc303f249fcec6dd8e0134036356d130e0e828daff52230d23bcd3e97e9cd28
+size 540

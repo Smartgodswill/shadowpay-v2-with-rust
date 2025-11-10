@@ -1,8 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/unicode_ident-0b10387d273882b4.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/tables.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libunicode_ident-0b10387d273882b4.rlib: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/tables.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libunicode_ident-0b10387d273882b4.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/tables.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.22/src/tables.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:ba9d629bd6413560ea5fdf4681dfc34879d2005fdd8a827e81bd6a13717acd24
+size 1069

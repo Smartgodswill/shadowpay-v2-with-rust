@@ -1,8 +1,3 @@
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/ratelwallet.d: src/lib.rs src/bridge_generated.rs src/bridge_generated.io.rs src/api.rs
-
-/Users/irene/ratel_wallet/native/target/aarch64-linux-android/release/deps/libratelwallet.so: src/lib.rs src/bridge_generated.rs src/bridge_generated.io.rs src/api.rs
-
-src/lib.rs:
-src/bridge_generated.rs:
-src/bridge_generated.io.rs:
-src/api.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:be83af40cce7913db5c02189625154f13add76aba02f4bdcd9c2e9319e76fd7f
+size 409

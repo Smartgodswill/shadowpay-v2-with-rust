@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"[]","declared_features":"[\"backtrace\", \"deadlock_detection\", \"nightly\", \"petgraph\"]","target":12558056885032795287,"profile":2040997289075261528,"path":7847617152124923552,"deps":[[3666196340704888985,"smallvec",false,3919031378107043382],[6545091685033313457,"build_script_build",false,976555193896085290],[7667230146095136825,"cfg_if",false,9266171749305691825],[11499138078358568213,"libc",false,16130661733309149711]],"local":[{"CheckDepInfo":{"dep_info":"aarch64-linux-android/release/.fingerprint/parking_lot_core-ac084a9bd0b51615/dep-lib-parking_lot_core","checksum":false}}],"rustflags":[],"config":12144322667077443528,"compile_kind":6373778340919622063}
+version https://git-lfs.github.com/spec/v1
+oid sha256:742469558aa7fbbc2d01fc948312d7c41f96899b7c80be1aff200678d94bf09e
+size 712

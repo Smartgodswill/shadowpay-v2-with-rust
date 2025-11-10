@@ -1,5 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/webpki_roots-3b100511fd784558.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/webpki-roots-0.22.6/src/lib.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libwebpki_roots-3b100511fd784558.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/webpki-roots-0.22.6/src/lib.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/webpki-roots-0.22.6/src/lib.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:30793f84e6b1553cd8b0ebc583aac94fc536c3717d18eaa3a463c8115d7228df
+size 469

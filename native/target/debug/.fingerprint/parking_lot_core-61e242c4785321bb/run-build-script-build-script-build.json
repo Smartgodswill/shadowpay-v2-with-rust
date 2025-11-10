@@ -1,1 +1,3 @@
-{"rustc":4996801173321332248,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[6545091685033313457,"build_script_build",false,5610465815358033669]],"local":[{"RerunIfChanged":{"output":"debug/build/parking_lot_core-61e242c4785321bb/output","paths":["build.rs"]}}],"rustflags":[],"config":0,"compile_kind":0}
+version https://git-lfs.github.com/spec/v1
+oid sha256:c3e6b8c2e32fea37dbd99d3e76ba6ea03f366fb9570482faa94cd742416856d0
+size 335

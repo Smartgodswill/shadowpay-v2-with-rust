@@ -1,6 +1,3 @@
-/Users/irene/ratel_wallet/native/target/debug/deps/itoa-bf0c0dc28de602be.d: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/udiv128.rs
-
-/Users/irene/ratel_wallet/native/target/debug/deps/libitoa-bf0c0dc28de602be.rmeta: /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/lib.rs /Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/udiv128.rs
-
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/lib.rs:
-/Users/irene/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/udiv128.rs:
+version https://git-lfs.github.com/spec/v1
+oid sha256:76032fb967c9a04a385701f24bf4530e81e289d8d3c1be3893cba5195596212d
+size 709
