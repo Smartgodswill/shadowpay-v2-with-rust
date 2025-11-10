@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Rust/Cargo
+/target
+Cargo.lock  # Optional: Exclude if not sharing exact deps
