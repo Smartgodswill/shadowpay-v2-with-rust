@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ratel_wallet/theme/colors.dart';
 
 class AnimatedDrawer extends StatefulWidget {
-  final Widget child; // The main screen content
+  final Widget child;
 
   const AnimatedDrawer({super.key, required this.child});
 

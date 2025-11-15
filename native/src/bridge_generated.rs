@@ -32,6 +32,99 @@ fn wire_greeting_from_rust_impl(port_: MessagePort) {
         move || move |task_callback| Ok(greeting_from_rust()),
     )
 }
+fn wire_sp_generate_address_from_mnemonic_impl(
+    port_: MessagePort,
+    mnemonic: impl Wire2Api<String> + UnwindSafe,
+    spend_path: impl Wire2Api<String> + UnwindSafe,
+    scan_path: impl Wire2Api<String> + UnwindSafe,
+    passphrase: impl Wire2Api<String> + UnwindSafe,
+    is_testnet: impl Wire2Api<bool> + UnwindSafe,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap::<_, _, _, SPAddressResult>(
+        WrapInfo {
+            debug_name: "sp_generate_address_from_mnemonic",
+            port: Some(port_),
+            mode: FfiCallMode::Normal,
+        },
+        move || {
+            let api_mnemonic = mnemonic.wire2api();
+            let api_spend_path = spend_path.wire2api();
+            let api_scan_path = scan_path.wire2api();
+            let api_passphrase = passphrase.wire2api();
+            let api_is_testnet = is_testnet.wire2api();
+            move |task_callback| {
+                Ok(sp_generate_address_from_mnemonic(
+                    api_mnemonic,
+                    api_spend_path,
+                    api_scan_path,
+                    api_passphrase,
+                    api_is_testnet,
+                ))
+            }
+        },
+    )
+}
+fn wire_sp_create_output_impl(
+    port_: MessagePort,
+    recipient_address: impl Wire2Api<String> + UnwindSafe,
+    input_privkey_hex: impl Wire2Api<String> + UnwindSafe,
+    input_pubkeys_json: impl Wire2Api<String> + UnwindSafe,
+    smallest_outpoint_hex: impl Wire2Api<String> + UnwindSafe,
+    output_index: impl Wire2Api<u32> + UnwindSafe,
+    is_testnet: impl Wire2Api<bool> + UnwindSafe,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap::<_, _, _, SPOutputResult>(
+        WrapInfo {
+            debug_name: "sp_create_output",
+            port: Some(port_),
+            mode: FfiCallMode::Normal,
+        },
+        move || {
+            let api_recipient_address = recipient_address.wire2api();
+            let api_input_privkey_hex = input_privkey_hex.wire2api();
+            let api_input_pubkeys_json = input_pubkeys_json.wire2api();
+            let api_smallest_outpoint_hex = smallest_outpoint_hex.wire2api();
+            let api_output_index = output_index.wire2api();
+            let api_is_testnet = is_testnet.wire2api();
+            move |task_callback| {
+                Ok(sp_create_output(
+                    api_recipient_address,
+                    api_input_privkey_hex,
+                    api_input_pubkeys_json,
+                    api_smallest_outpoint_hex,
+                    api_output_index,
+                    api_is_testnet,
+                ))
+            }
+        },
+    )
+}
+fn wire_sp_scan_transactions_impl(
+    port_: MessagePort,
+    scan_privkey_hex: impl Wire2Api<String> + UnwindSafe,
+    spend_pubkey_hex: impl Wire2Api<String> + UnwindSafe,
+    tx_hexes: impl Wire2Api<Vec<String>> + UnwindSafe,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap::<_, _, _, SPScanResult>(
+        WrapInfo {
+            debug_name: "sp_scan_transactions",
+            port: Some(port_),
+            mode: FfiCallMode::Normal,
+        },
+        move || {
+            let api_scan_privkey_hex = scan_privkey_hex.wire2api();
+            let api_spend_pubkey_hex = spend_pubkey_hex.wire2api();
+            let api_tx_hexes = tx_hexes.wire2api();
+            move |task_callback| {
+                Ok(sp_scan_transactions(
+                    api_scan_privkey_hex,
+                    api_spend_pubkey_hex,
+                    api_tx_hexes,
+                ))
+            }
+        },
+    )
+}
 // Section: wrapper structs
 
 // Section: static checks
@@ -54,7 +147,131 @@ where
         (!self.is_null()).then(|| self.wire2api())
     }
 }
+
+impl Wire2Api<bool> for bool {
+    fn wire2api(self) -> bool {
+        self
+    }
+}
+impl Wire2Api<u32> for u32 {
+    fn wire2api(self) -> u32 {
+        self
+    }
+}
+impl Wire2Api<u8> for u8 {
+    fn wire2api(self) -> u8 {
+        self
+    }
+}
+
 // Section: impl IntoDart
+
+impl support::IntoDart for ScannedOutput {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.output_pubkey.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+            self.txid.into_into_dart().into_dart(),
+            self.vout.into_into_dart().into_dart(),
+            self.tweak_data.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for ScannedOutput {}
+impl rust2dart::IntoIntoDart<ScannedOutput> for ScannedOutput {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
+
+impl support::IntoDart for SilentPaymentAddress {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.address.into_into_dart().into_dart(),
+            self.scan_pubkey.into_into_dart().into_dart(),
+            self.spend_pubkey.into_into_dart().into_dart(),
+            self.network.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for SilentPaymentAddress {}
+impl rust2dart::IntoIntoDart<SilentPaymentAddress> for SilentPaymentAddress {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
+
+impl support::IntoDart for SilentPaymentOutput {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.ephemeral_pubkey.into_into_dart().into_dart(),
+            self.output_pubkey.into_into_dart().into_dart(),
+            self.tweaked_output_key.into_into_dart().into_dart(),
+            self.sp_address.into_into_dart().into_dart(),
+            self.network.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for SilentPaymentOutput {}
+impl rust2dart::IntoIntoDart<SilentPaymentOutput> for SilentPaymentOutput {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
+
+impl support::IntoDart for SPAddressResult {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.success.into_into_dart().into_dart(),
+            self.address.into_dart(),
+            self.error.into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for SPAddressResult {}
+impl rust2dart::IntoIntoDart<SPAddressResult> for SPAddressResult {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
+
+impl support::IntoDart for SPOutputResult {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.success.into_into_dart().into_dart(),
+            self.output.into_dart(),
+            self.error.into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for SPOutputResult {}
+impl rust2dart::IntoIntoDart<SPOutputResult> for SPOutputResult {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
+
+impl support::IntoDart for SPScanResult {
+    fn into_dart(self) -> support::DartAbi {
+        vec![
+            self.success.into_into_dart().into_dart(),
+            self.results.into_dart(),
+            self.error.into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl support::IntoDartExceptPrimitive for SPScanResult {}
+impl rust2dart::IntoIntoDart<SPScanResult> for SPScanResult {
+    fn into_into_dart(self) -> Self {
+        self
+    }
+}
 
 // Section: executor
 

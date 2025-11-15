@@ -38,6 +38,11 @@ dependencies:
   path_provider: ^2.1.5
   firebase_messaging: ^16.0.4
   flutter_rust_bridge: ^1.80.1
+  bloc: ^9.1.0
+  meta: ^1.16.0
+  flutter_blue_plus: ^1.34.5
+  flutter_ble_peripheral: ^2.0.0
+  connectivity_plus: ^7.0.0
   # breez_sdk_spark_flutter: (commented; uncomment if using)
 
 dev_dependencies:

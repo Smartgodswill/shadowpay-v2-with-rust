@@ -5,7 +5,7 @@ edition = "2021"
 
 [lib]
 name = "ratelwallet"
-crate-type = ["cdylib"]
+crate-type = ["cdylib","staticlib",]
 
 [dependencies]
 flutter_rust_bridge = "=1.80.1"
@@ -22,6 +22,7 @@ hex = "0.4"
 base58 = "0.2"  # Optional, but kept for future
 sha2 = "0.10"
 bdk = "0.30"  # Matches bitcoin; use for wallet ops if expanding
+
 
 
 [profile.release]

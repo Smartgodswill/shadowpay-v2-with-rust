@@ -12,4 +12,108 @@ abstract class Ratelwallet {
   Future<String> greetingFromRust({dynamic hint});
 
   FlutterRustBridgeTaskConstMeta get kGreetingFromRustConstMeta;
+
+  /// Generate Silent Payment address from mnemonic (converted from FFI)
+  Future<SPAddressResult> spGenerateAddressFromMnemonic({
+    required String mnemonic,
+    required String spendPath,
+    required String scanPath,
+    required String passphrase,
+    required bool isTestnet,
+    dynamic hint,
+  });
+
+  FlutterRustBridgeTaskConstMeta get kSpGenerateAddressFromMnemonicConstMeta;
+
+  Future<SPOutputResult> spCreateOutput({
+    required String recipientAddress,
+    required String inputPrivkeyHex,
+    required String inputPubkeysJson,
+    required String smallestOutpointHex,
+    required int outputIndex,
+    required bool isTestnet,
+    dynamic hint,
+  });
+
+  FlutterRustBridgeTaskConstMeta get kSpCreateOutputConstMeta;
+
+  /// Scan transactions for Silent Payments matches (BIP-352 receiver logic)
+  Future<SPScanResult> spScanTransactions({
+    required String scanPrivkeyHex,
+    required String spendPubkeyHex,
+    required List<String> txHexes,
+    dynamic hint,
+  });
+
+  FlutterRustBridgeTaskConstMeta get kSpScanTransactionsConstMeta;
+}
+
+class ScannedOutput {
+  final String outputPubkey;
+  final int value;
+  final String txid;
+  final int vout;
+  final String tweakData;
+
+  const ScannedOutput({
+    required this.outputPubkey,
+    required this.value,
+    required this.txid,
+    required this.vout,
+    required this.tweakData,
+  });
+}
+
+class SilentPaymentAddress {
+  final String address;
+  final String scanPubkey;
+  final String spendPubkey;
+  final String network;
+
+  const SilentPaymentAddress({
+    required this.address,
+    required this.scanPubkey,
+    required this.spendPubkey,
+    required this.network,
+  });
+}
+
+class SilentPaymentOutput {
+  final String ephemeralPubkey;
+  final String outputPubkey;
+  final String tweakedOutputKey;
+  final String spAddress;
+  final String network;
+
+  const SilentPaymentOutput({
+    required this.ephemeralPubkey,
+    required this.outputPubkey,
+    required this.tweakedOutputKey,
+    required this.spAddress,
+    required this.network,
+  });
+}
+
+class SPAddressResult {
+  final bool success;
+  final SilentPaymentAddress? address;
+  final String? error;
+
+  const SPAddressResult({required this.success, this.address, this.error});
+}
+
+class SPOutputResult {
+  final bool success;
+  final SilentPaymentOutput? output;
+  final String? error;
+
+  const SPOutputResult({required this.success, this.output, this.error});
+}
+
+class SPScanResult {
+  final bool success;
+  final List<ScannedOutput>? results;
+  final String? error;
+
+  const SPScanResult({required this.success, this.results, this.error});
 }

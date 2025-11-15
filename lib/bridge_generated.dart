@@ -34,7 +34,7 @@ class RatelwalletImpl implements Ratelwallet {
 
         constMeta: kGreetingFromRustConstMeta,
         argValues: [],
-        hint: hint, parseErrorData: (p1)=>"rust error $p1",
+        hint: hint, parseErrorData: (p1) => "RUST ERROR $p1",
       ),
     );
   }
@@ -45,6 +45,134 @@ class RatelwalletImpl implements Ratelwallet {
         argNames: [],
       );
 
+  Future<SPAddressResult> spGenerateAddressFromMnemonic({
+    required String mnemonic,
+    required String spendPath,
+    required String scanPath,
+    required String passphrase,
+    required bool isTestnet,
+    dynamic hint,
+  }) {
+    var arg0 = _platform.api2wire_String(mnemonic);
+    var arg1 = _platform.api2wire_String(spendPath);
+    var arg2 = _platform.api2wire_String(scanPath);
+    var arg3 = _platform.api2wire_String(passphrase);
+    var arg4 = isTestnet;
+    return _platform.executeNormal(
+      FlutterRustBridgeTask(
+        callFfi: (port_) =>
+            _platform.inner.wire_sp_generate_address_from_mnemonic(
+              port_,
+              arg0,
+              arg1,
+              arg2,
+              arg3,
+              arg4,
+            ),
+        parseSuccessData: _wire2api_sp_address_result,
+
+        constMeta: kSpGenerateAddressFromMnemonicConstMeta,
+        argValues: [mnemonic, spendPath, scanPath, passphrase, isTestnet],
+        hint: hint ,parseErrorData: (p1) => "RUST ERROR $p1",
+      ),
+    );
+  }
+
+  FlutterRustBridgeTaskConstMeta get kSpGenerateAddressFromMnemonicConstMeta =>
+      const FlutterRustBridgeTaskConstMeta(
+        debugName: "sp_generate_address_from_mnemonic",
+        argNames: [
+          "mnemonic",
+          "spendPath",
+          "scanPath",
+          "passphrase",
+          "isTestnet",
+        ],
+      );
+
+  Future<SPOutputResult> spCreateOutput({
+    required String recipientAddress,
+    required String inputPrivkeyHex,
+    required String inputPubkeysJson,
+    required String smallestOutpointHex,
+    required int outputIndex,
+    required bool isTestnet,
+    dynamic hint,
+  }) {
+    var arg0 = _platform.api2wire_String(recipientAddress);
+    var arg1 = _platform.api2wire_String(inputPrivkeyHex);
+    var arg2 = _platform.api2wire_String(inputPubkeysJson);
+    var arg3 = _platform.api2wire_String(smallestOutpointHex);
+    var arg4 = api2wire_u32(outputIndex);
+    var arg5 = isTestnet;
+    return _platform.executeNormal(
+      FlutterRustBridgeTask(
+        callFfi: (port_) => _platform.inner.wire_sp_create_output(
+          port_,
+          arg0,
+          arg1,
+          arg2,
+          arg3,
+          arg4,
+          arg5,
+        ),
+        parseSuccessData: _wire2api_sp_output_result,
+
+        constMeta: kSpCreateOutputConstMeta,
+        argValues: [
+          recipientAddress,
+          inputPrivkeyHex,
+          inputPubkeysJson,
+          smallestOutpointHex,
+          outputIndex,
+          isTestnet,
+        ],
+        hint: hint , parseErrorData: (p1) => "RUST ERROR $p1",
+      ),
+    );
+  }
+
+  FlutterRustBridgeTaskConstMeta get kSpCreateOutputConstMeta =>
+      const FlutterRustBridgeTaskConstMeta(
+        debugName: "sp_create_output",
+        argNames: [
+          "recipientAddress",
+          "inputPrivkeyHex",
+          "inputPubkeysJson",
+          "smallestOutpointHex",
+          "outputIndex",
+          "isTestnet",
+        ],
+      );
+
+  Future<SPScanResult> spScanTransactions({
+    required String scanPrivkeyHex,
+    required String spendPubkeyHex,
+    required List<String> txHexes,
+    dynamic hint,
+  }) {
+    var arg0 = _platform.api2wire_String(scanPrivkeyHex);
+    var arg1 = _platform.api2wire_String(spendPubkeyHex);
+    var arg2 = _platform.api2wire_StringList(txHexes);
+    return _platform.executeNormal(
+      FlutterRustBridgeTask(
+        callFfi: (port_) =>
+            _platform.inner.wire_sp_scan_transactions(port_, arg0, arg1, arg2),
+        parseSuccessData: _wire2api_sp_scan_result,
+
+        constMeta: kSpScanTransactionsConstMeta,
+        argValues: [scanPrivkeyHex, spendPubkeyHex, txHexes],
+        hint: hint, parseErrorData: (p1) => "RUST ERROR $p1",
+      ),
+    );
+  }
+
+  FlutterRustBridgeTaskConstMeta get kSpScanTransactionsConstMeta =>
+      const FlutterRustBridgeTaskConstMeta(
+        debugName: "sp_scan_transactions",
+        argNames: ["scanPrivkeyHex", "spendPubkeyHex", "txHexes"],
+      );
+
   void dispose() {
     _platform.dispose();
   }
@@ -52,6 +180,127 @@ class RatelwalletImpl implements Ratelwallet {
 
   String _wire2api_String(dynamic raw) {
     return raw as String;
+  }
+
+  bool _wire2api_bool(dynamic raw) {
+    return raw as bool;
+  }
+
+  SilentPaymentAddress _wire2api_box_autoadd_silent_payment_address(
+    dynamic raw,
+  ) {
+    return _wire2api_silent_payment_address(raw);
+  }
+
+  SilentPaymentOutput _wire2api_box_autoadd_silent_payment_output(dynamic raw) {
+    return _wire2api_silent_payment_output(raw);
+  }
+
+  List<ScannedOutput> _wire2api_list_scanned_output(dynamic raw) {
+    return (raw as List<dynamic>).map(_wire2api_scanned_output).toList();
+  }
+
+  String? _wire2api_opt_String(dynamic raw) {
+    return raw == null ? null : _wire2api_String(raw);
+  }
+
+  SilentPaymentAddress? _wire2api_opt_box_autoadd_silent_payment_address(
+    dynamic raw,
+  ) {
+    return raw == null
+        ? null
+        : _wire2api_box_autoadd_silent_payment_address(raw);
+  }
+
+  SilentPaymentOutput? _wire2api_opt_box_autoadd_silent_payment_output(
+    dynamic raw,
+  ) {
+    return raw == null
+        ? null
+        : _wire2api_box_autoadd_silent_payment_output(raw);
+  }
+
+  List<ScannedOutput>? _wire2api_opt_list_scanned_output(dynamic raw) {
+    return raw == null ? null : _wire2api_list_scanned_output(raw);
+  }
+
+  ScannedOutput _wire2api_scanned_output(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return ScannedOutput(
+      outputPubkey: _wire2api_String(arr[0]),
+      value: _wire2api_u64(arr[1]),
+      txid: _wire2api_String(arr[2]),
+      vout: _wire2api_u32(arr[3]),
+      tweakData: _wire2api_String(arr[4]),
+    );
+  }
+
+  SilentPaymentAddress _wire2api_silent_payment_address(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return SilentPaymentAddress(
+      address: _wire2api_String(arr[0]),
+      scanPubkey: _wire2api_String(arr[1]),
+      spendPubkey: _wire2api_String(arr[2]),
+      network: _wire2api_String(arr[3]),
+    );
+  }
+
+  SilentPaymentOutput _wire2api_silent_payment_output(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return SilentPaymentOutput(
+      ephemeralPubkey: _wire2api_String(arr[0]),
+      outputPubkey: _wire2api_String(arr[1]),
+      tweakedOutputKey: _wire2api_String(arr[2]),
+      spAddress: _wire2api_String(arr[3]),
+      network: _wire2api_String(arr[4]),
+    );
+  }
+
+  SPAddressResult _wire2api_sp_address_result(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return SPAddressResult(
+      success: _wire2api_bool(arr[0]),
+      address: _wire2api_opt_box_autoadd_silent_payment_address(arr[1]),
+      error: _wire2api_opt_String(arr[2]),
+    );
+  }
+
+  SPOutputResult _wire2api_sp_output_result(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return SPOutputResult(
+      success: _wire2api_bool(arr[0]),
+      output: _wire2api_opt_box_autoadd_silent_payment_output(arr[1]),
+      error: _wire2api_opt_String(arr[2]),
+    );
+  }
+
+  SPScanResult _wire2api_sp_scan_result(dynamic raw) {
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return SPScanResult(
+      success: _wire2api_bool(arr[0]),
+      results: _wire2api_opt_list_scanned_output(arr[1]),
+      error: _wire2api_opt_String(arr[2]),
+    );
+  }
+
+  int _wire2api_u32(dynamic raw) {
+    return raw as int;
+  }
+
+  int _wire2api_u64(dynamic raw) {
+    return castInt(raw);
   }
 
   int _wire2api_u8(dynamic raw) {
@@ -65,6 +314,21 @@ class RatelwalletImpl implements Ratelwallet {
 
 // Section: api2wire
 
+@protected
+bool api2wire_bool(bool raw) {
+  return raw;
+}
+
+@protected
+int api2wire_u32(int raw) {
+  return raw;
+}
+
+@protected
+int api2wire_u8(int raw) {
+  return raw;
+}
+
 // Section: finalizer
 
 class RatelwalletPlatform extends FlutterRustBridgeBase<RatelwalletWire> {
@@ -72,6 +336,26 @@ class RatelwalletPlatform extends FlutterRustBridgeBase<RatelwalletWire> {
 
   // Section: api2wire
 
+  @protected
+  ffi.Pointer<wire_uint_8_list> api2wire_String(String raw) {
+    return api2wire_uint_8_list(utf8.encoder.convert(raw));
+  }
+
+  @protected
+  ffi.Pointer<wire_StringList> api2wire_StringList(List<String> raw) {
+    final ans = inner.new_StringList_0(raw.length);
+    for (var i = 0; i < raw.length; i++) {
+      ans.ref.ptr[i] = api2wire_String(raw[i]);
+    }
+    return ans;
+  }
+
+  @protected
+  ffi.Pointer<wire_uint_8_list> api2wire_uint_8_list(Uint8List raw) {
+    final ans = inner.new_uint_8_list_0(raw.length);
+    ans.ref.ptr.asTypedList(raw.length).setAll(0, raw);
+    return ans;
+  }
   // Section: finalizer
 
   // Section: api_fill_to_wire
@@ -168,6 +452,154 @@ class RatelwalletWire implements FlutterRustBridgeWireBase {
   late final _wire_greeting_from_rust = _wire_greeting_from_rustPtr
       .asFunction<void Function(int)>();
 
+  void wire_sp_generate_address_from_mnemonic(
+    int port_,
+    ffi.Pointer<wire_uint_8_list> mnemonic,
+    ffi.Pointer<wire_uint_8_list> spend_path,
+    ffi.Pointer<wire_uint_8_list> scan_path,
+    ffi.Pointer<wire_uint_8_list> passphrase,
+    bool is_testnet,
+  ) {
+    return _wire_sp_generate_address_from_mnemonic(
+      port_,
+      mnemonic,
+      spend_path,
+      scan_path,
+      passphrase,
+      is_testnet,
+    );
+  }
+
+  late final _wire_sp_generate_address_from_mnemonicPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Int64,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Bool,
+          )
+        >
+      >('wire_sp_generate_address_from_mnemonic');
+  late final _wire_sp_generate_address_from_mnemonic =
+      _wire_sp_generate_address_from_mnemonicPtr
+          .asFunction<
+            void Function(
+              int,
+              ffi.Pointer<wire_uint_8_list>,
+              ffi.Pointer<wire_uint_8_list>,
+              ffi.Pointer<wire_uint_8_list>,
+              ffi.Pointer<wire_uint_8_list>,
+              bool,
+            )
+          >();
+
+  void wire_sp_create_output(
+    int port_,
+    ffi.Pointer<wire_uint_8_list> recipient_address,
+    ffi.Pointer<wire_uint_8_list> input_privkey_hex,
+    ffi.Pointer<wire_uint_8_list> input_pubkeys_json,
+    ffi.Pointer<wire_uint_8_list> smallest_outpoint_hex,
+    int output_index,
+    bool is_testnet,
+  ) {
+    return _wire_sp_create_output(
+      port_,
+      recipient_address,
+      input_privkey_hex,
+      input_pubkeys_json,
+      smallest_outpoint_hex,
+      output_index,
+      is_testnet,
+    );
+  }
+
+  late final _wire_sp_create_outputPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Int64,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Uint32,
+            ffi.Bool,
+          )
+        >
+      >('wire_sp_create_output');
+  late final _wire_sp_create_output = _wire_sp_create_outputPtr
+      .asFunction<
+        void Function(
+          int,
+          ffi.Pointer<wire_uint_8_list>,
+          ffi.Pointer<wire_uint_8_list>,
+          ffi.Pointer<wire_uint_8_list>,
+          ffi.Pointer<wire_uint_8_list>,
+          int,
+          bool,
+        )
+      >();
+
+  void wire_sp_scan_transactions(
+    int port_,
+    ffi.Pointer<wire_uint_8_list> scan_privkey_hex,
+    ffi.Pointer<wire_uint_8_list> spend_pubkey_hex,
+    ffi.Pointer<wire_StringList> tx_hexes,
+  ) {
+    return _wire_sp_scan_transactions(
+      port_,
+      scan_privkey_hex,
+      spend_pubkey_hex,
+      tx_hexes,
+    );
+  }
+
+  late final _wire_sp_scan_transactionsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Int64,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_uint_8_list>,
+            ffi.Pointer<wire_StringList>,
+          )
+        >
+      >('wire_sp_scan_transactions');
+  late final _wire_sp_scan_transactions = _wire_sp_scan_transactionsPtr
+      .asFunction<
+        void Function(
+          int,
+          ffi.Pointer<wire_uint_8_list>,
+          ffi.Pointer<wire_uint_8_list>,
+          ffi.Pointer<wire_StringList>,
+        )
+      >();
+
+  ffi.Pointer<wire_StringList> new_StringList_0(int len) {
+    return _new_StringList_0(len);
+  }
+
+  late final _new_StringList_0Ptr =
+      _lookup<
+        ffi.NativeFunction<ffi.Pointer<wire_StringList> Function(ffi.Int32)>
+      >('new_StringList_0');
+  late final _new_StringList_0 = _new_StringList_0Ptr
+      .asFunction<ffi.Pointer<wire_StringList> Function(int)>();
+
+  ffi.Pointer<wire_uint_8_list> new_uint_8_list_0(int len) {
+    return _new_uint_8_list_0(len);
+  }
+
+  late final _new_uint_8_list_0Ptr =
+      _lookup<
+        ffi.NativeFunction<ffi.Pointer<wire_uint_8_list> Function(ffi.Int32)>
+      >('new_uint_8_list_0');
+  late final _new_uint_8_list_0 = _new_uint_8_list_0Ptr
+      .asFunction<ffi.Pointer<wire_uint_8_list> Function(int)>();
+
   void free_WireSyncReturn(WireSyncReturn ptr) {
     return _free_WireSyncReturn(ptr);
   }
@@ -181,6 +613,20 @@ class RatelwalletWire implements FlutterRustBridgeWireBase {
 }
 
 final class _Dart_Handle extends ffi.Opaque {}
+
+final class wire_uint_8_list extends ffi.Struct {
+  external ffi.Pointer<ffi.Uint8> ptr;
+
+  @ffi.Int32()
+  external int len;
+}
+
+final class wire_StringList extends ffi.Struct {
+  external ffi.Pointer<ffi.Pointer<wire_uint_8_list>> ptr;
+
+  @ffi.Int32()
+  external int len;
+}
 
 typedef DartPostCObjectFnType =
     ffi.Pointer<

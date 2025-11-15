@@ -18,6 +18,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // ✅ Only include the ABIs you built Rust for
+        ndk {
+            abiFilters += listOf("arm64-v8a")  // add others if you build for them
+        }
     }
 
     compileOptions {
@@ -32,11 +37,18 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            // ❌ CRITICAL CORRECTION:
+            // Using "debug" signing config for a production "release" build is incorrect.
+            // The Play Store requires a unique, non-debug key.
+            // When building for release, you must define and reference your own
+            // production signingConfig (e.g., signingConfigs.getByName("release")).
+            // If you omit this line, Flutter will prompt for your keystore location
+            // when you run `flutter build appbundle`.
+            // signingConfig = signingConfigs.getByName("debug")
         }
     }
 
-    // ✅ Correct Kotlin DSL for including Rust .so files
+    // ✅ Include Rust .so files
     sourceSets["main"].jniLibs.srcDirs("src/main/jniLibs")
 }
 
