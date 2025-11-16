@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
+import 'dart:math';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,12 +41,15 @@ class _ReceiveBitcoinScreenState extends State<ReceiveBitcoinScreen> {
   List<ScanResult> discoveredDevices = [];
   BluetoothDevice? connectedDevice;
   String? receivedAddress;
+  String? pairingCode; // 6-digit pairing code for seller (broadcaster)
+  String? receivedPairingCode; // Pairing code received from buyer (scanner)
 
   final FlutterBlePeripheral blePeripheral = FlutterBlePeripheral();
   
   // BLE Service and Characteristic UUIDs for Bitcoin address transfer
   static const String serviceUuid = "6E400001-B5A3-F393-E0A9-E50E24DCCA9E";
   static const String addressCharacteristicUuid = "6E400002-B5A3-F393-E0A9-E50E24DCCA9E";
+  static const String pairingCodeCharacteristicUuid = "6E400003-B5A3-F393-E0A9-E50E24DCCA9E";
   
   StreamSubscription<List<ScanResult>>? _scanSubscription;
 
@@ -80,17 +84,29 @@ class _ReceiveBitcoinScreenState extends State<ReceiveBitcoinScreen> {
     }
   }
 
+  // Generate a random 6-digit pairing code
+  String _generatePairingCode() {
+    final random = Random();
+    return (100000 + random.nextInt(900000)).toString(); // 6-digit code (100000-999999)
+  }
+
 
 
 Future<void> startBluetoothBroadcast(String address) async {
   try {
-    // Shorten address for BLE
-    final bytes = utf8.encode(address);
-    final digest = md5.convert(bytes);
+    // Generate 6-digit pairing code
+    final code = _generatePairingCode();
+    setState(() => pairingCode = code);
+    
+    // Include address and pairing code in advertisement data
+    // Format: "BTC:address|pairingCode"
+    final addressBytes = utf8.encode(address);
+    final digest = md5.convert(addressBytes);
     final shortAddress = '${address.substring(0, 8)}-${digest.toString().substring(0, 8)}';
-
-    // Convert to Uint8List
-    final manufacturerData = Uint8List.fromList(utf8.encode(shortAddress));
+    
+    // Combine address and pairing code: "BTC:shortAddress|code"
+    final advertisementPayload = 'BTC:$shortAddress|$code';
+    final manufacturerData = Uint8List.fromList(utf8.encode(advertisementPayload));
 
     final advertiseData = AdvertiseData(
       includeDeviceName: true,
@@ -98,11 +114,11 @@ Future<void> startBluetoothBroadcast(String address) async {
       manufacturerData: manufacturerData,
     );
 
-    await blePeripheral.start(advertiseData: advertiseData); // <-- pass AdvertiseData directly
+    await blePeripheral.start(advertiseData: advertiseData);
     setState(() => isAdvertising = true);
 
-    _showSnackbar("Broadcasting address over Bluetooth: $shortAddress");
-    print("🔥 Broadcasting $shortAddress");
+    _showSnackbar("Broadcasting with pairing code: $code");
+    print("🔥 Broadcasting address with pairing code: $code");
   } catch (e) {
     _showSnackbar("Bluetooth broadcast failed: $e", isError: true);
     print("❌ Bluetooth broadcast error: $e");
@@ -113,7 +129,10 @@ Future<void> startBluetoothBroadcast(String address) async {
   Future<void> stopBluetoothBroadcast() async {
     try {
       await blePeripheral.stop();
-      setState(() => isAdvertising = false);
+      setState(() {
+        isAdvertising = false;
+        pairingCode = null; // Clear pairing code when stopping
+      });
       _showSnackbar("Stopped Bluetooth broadcast");
       print("🛑 Bluetooth broadcast stopped");
     } catch (e) {
@@ -198,6 +217,74 @@ Future<void> startBluetoothBroadcast(String address) async {
     }
   }
 
+  // Show pairing code verification dialog
+  Future<bool> _showPairingCodeVerificationDialog(String receivedCode) async {
+    return await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: widget.isDarkMode ? kdarkblackcolor : kblackcolor,
+          title: Text(
+            'Verify Pairing Code',
+            style: TextStyle(color: kwhitecolor, fontWeight: FontWeight.bold),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'The other device shows this pairing code:',
+                style: TextStyle(color: kwhitecolor, fontSize: 14),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                decoration: BoxDecoration(
+                  color: kBtcColor.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: kBtcColor, width: 2),
+                ),
+                child: Text(
+                  receivedCode,
+                  style: TextStyle(
+                    color: kBtcColor,
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 8,
+                    fontFamily: 'monospace',
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Does this code match what you see on the other device?',
+                style: TextStyle(color: kwhitecolor, fontSize: 14),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(
+                'No, Reject',
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+              ),
+              child: Text('Yes, Match'),
+            ),
+          ],
+        );
+      },
+    ) ?? false;
+  }
+
   Future<void> connectToDevice(ScanResult result) async {
     try {
       _showSnackbar("Connecting to device...");
@@ -207,14 +294,45 @@ Future<void> startBluetoothBroadcast(String address) async {
       await device.connect(timeout: const Duration(seconds: 5));
       setState(() => connectedDevice = device);
 
-      _showSnackbar("Connected! Reading address...");
       print("✅ Connected to ${device.remoteId}");
 
-      // Discover services
-      List<BluetoothService> services = await device.discoverServices();
+      // Extract pairing code and address from advertisement data
+      final advData = result.advertisementData;
+      String? extractedAddress;
+      String? extractedPairingCode;
 
-      // Find our service
+      // Try to extract from manufacturer data (primary method)
+      if (advData.manufacturerData.isNotEmpty) {
+        final data = advData.manufacturerData.values.first;
+        final addressData = utf8.decode(data);
+        
+        // Parse format: "BTC:address|pairingCode"
+        if (addressData.startsWith("BTC:")) {
+          final parts = addressData.substring(4).split('|');
+          if (parts.length >= 2) {
+            extractedAddress = parts[0];
+            extractedPairingCode = parts[1];
+          } else if (parts.length >= 1) {
+            extractedAddress = parts[0];
+          }
+        }
+      }
+
+      // If not found in manufacturer data, try device name
+      if (extractedAddress == null && advData.advName.isNotEmpty && advData.advName.startsWith("BTC:")) {
+        final parts = advData.advName.substring(4).split('|');
+        if (parts.length >= 2) {
+          extractedAddress = parts[0];
+          extractedPairingCode = parts[1];
+        } else if (parts.length >= 1) {
+          extractedAddress = parts[0];
+        }
+      }
+
+      // Discover services and try to read from characteristics
+      List<BluetoothService> services = await device.discoverServices();
       BluetoothService? addressService;
+      
       for (var service in services) {
         if (service.uuid.toString().toUpperCase() == serviceUuid.toUpperCase()) {
           addressService = service;
@@ -222,81 +340,68 @@ Future<void> startBluetoothBroadcast(String address) async {
         }
       }
 
-      // If service not found, try to read from advertisement data
-      if (addressService == null) {
-        // Try to extract from device name first (most reliable)
-        final advData = result.advertisementData;
-        final deviceName = advData.advName;
-        
-        // Try to extract from manufacturer data (primary method)
-        if (advData.manufacturerData.isNotEmpty) {
-          final data = advData.manufacturerData.values.first;
-          final addressData = utf8.decode(data);
-          
-          // Parse format: "BTC:address|hash"
-          if (addressData.startsWith("BTC:")) {
-            final parts = addressData.substring(4).split('|');
-            if (parts.length >= 1) {
-              final extractedAddress = parts[0];
-              
-              // If address contains "...", it's a compact version
-              if (extractedAddress.contains('...')) {
-                // Show compact address - user should verify full address with sender
-                if (mounted) {
-                  setState(() {
-                    receivedAddress = extractedAddress;
-                  });
-                  _addressController.text = extractedAddress;
-                  _showSnackbar("Received compact address. Verify full address with sender.");
-                  print("📥 Received compact address: $extractedAddress");
-                }
-              } else {
-                // Full address received
-                if (mounted) {
-                  setState(() {
-                    receivedAddress = extractedAddress;
-                  });
-                  _addressController.text = extractedAddress;
-                  _showSnackbar("Address received via Bluetooth!");
-                  print("📥 Received full address: ${extractedAddress.substring(0, 10)}...");
-                }
-              }
-            }
-          } else {
-            _showSnackbar("Invalid address format from device", isError: true);
-          }
-        } else if (deviceName.isNotEmpty && deviceName.startsWith("BTC:")) {
-          // Fallback: Try device name
-          final addressString = deviceName.substring(4);
-          if (mounted) {
-            setState(() {
-              receivedAddress = addressString;
-            });
-            _addressController.text = addressString;
-            _showSnackbar("Address received via Bluetooth!");
-            print("📥 Received address from device name: ${addressString.substring(0, 10)}...");
-          }
-        } else {
-          _showSnackbar("Could not extract address from device", isError: true);
-        }
-      } else {
-        // Read from characteristic
+      if (addressService != null) {
+        // Try to read pairing code from characteristic
         for (var characteristic in addressService.characteristics) {
           if (characteristic.uuid.toString().toUpperCase() ==
-              addressCharacteristicUuid.toUpperCase()) {
-            final value = await characteristic.read();
-            final address = utf8.decode(value);
-            if (mounted) {
-              setState(() {
-                receivedAddress = address;
-              });
-              _addressController.text = address;
-              _showSnackbar("Address received successfully!");
-              print("📥 Received address: ${address.substring(0, 10)}...");
+              pairingCodeCharacteristicUuid.toUpperCase()) {
+            try {
+              final value = await characteristic.read();
+              extractedPairingCode = utf8.decode(value);
+            } catch (e) {
+              print("Could not read pairing code from characteristic: $e");
             }
             break;
           }
         }
+
+        // Try to read address from characteristic
+        for (var characteristic in addressService.characteristics) {
+          if (characteristic.uuid.toString().toUpperCase() ==
+              addressCharacteristicUuid.toUpperCase()) {
+            try {
+              final value = await characteristic.read();
+              extractedAddress = utf8.decode(value);
+            } catch (e) {
+              print("Could not read address from characteristic: $e");
+            }
+            break;
+          }
+        }
+      }
+
+      // Verify pairing code if we received one
+      if (extractedPairingCode != null && extractedPairingCode.length == 6) {
+        setState(() => receivedPairingCode = extractedPairingCode);
+        
+        // Show verification dialog
+        final verified = await _showPairingCodeVerificationDialog(extractedPairingCode);
+        
+        if (!verified) {
+          _showSnackbar("Pairing code mismatch. Connection rejected.", isError: true);
+          await device.disconnect();
+          setState(() => connectedDevice = null);
+          return;
+        }
+        
+        _showSnackbar("Pairing code verified! ✓");
+      } else {
+        // No pairing code found - warn user but allow connection
+        _showSnackbar("Warning: No pairing code found. Proceed with caution.", isError: true);
+      }
+
+      // If we have an address, set it
+      if (extractedAddress != null && extractedAddress.isNotEmpty) {
+        if (mounted) {
+          setState(() {
+            receivedAddress = extractedAddress;
+          });
+          _addressController.text = extractedAddress;
+          _showSnackbar("Address received via Bluetooth!");
+          print("📥 Received address: ${extractedAddress.substring(0, 10)}...");
+        }
+      } else {
+        _showSnackbar("Could not extract address from device", isError: true);
       }
 
       // Disconnect after reading
@@ -530,6 +635,53 @@ Future<void> startBluetoothBroadcast(String address) async {
                 ],
               ),
             ),
+            // Pairing Code Display (when broadcasting)
+            if (isAdvertising && pairingCode != null) ...[
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: kBtcColor.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: kBtcColor, width: 2),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        'Pairing Code',
+                        style: TextStyle(
+                          color: kwhitecolor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+                      Text(
+                        pairingCode!,
+                        style: TextStyle(
+                          color: kBtcColor,
+                          fontSize: 42,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 8,
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'Share this code with the buyer.\nThey must see the SAME code on their screen.',
+                        style: TextStyle(
+                          color: Colors.orange,
+                          fontSize: 12,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 20),
             // Scan Section
             Padding(

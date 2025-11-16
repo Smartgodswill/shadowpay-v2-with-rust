@@ -22,64 +22,66 @@ class BitcoinWalletBloc extends Bloc<BitcoinWalletEvent, BitcoinWalletState> {
     on<RestorebitcoinWalletEvent>(_restoreBitcoinWallet);
   }
 
-  FutureOr<void> _createBitcoinWallet(
+ FutureOr<void> _createBitcoinWallet(
     CreatebitcoinWalletEvent event,
     Emitter<BitcoinWalletState> emit,
   ) async {
-    emit(CreateBitcoinLoadingState());
-    try {
-      final Network network = Network.Testnet;
-      final walletData = await SpWallet(api).createBitcoinWallet(network);
-      print(walletData);
-      final transactionHistory =
-          (walletData['transaction_history'] as List<TransactionDetails>)
-              .map(
-                (tx) => {
-                  'txid': tx.txid,
-                  'received': tx.received,
-                  'sent': tx.sent,
-                  'confirmations': tx.confirmationTime,
-                },
-              )
-              .toList();
-      final userData = WalletData(
-        mnemonic: walletData['mnemonic'],
-        address: walletData['bitcoin_address'],
-        externalDescriptor: walletData['external_descriptor'],
-        internalDescriptor: walletData['internal_descriptor'],
-        transactionsHistory: transactionHistory,
-        balance: walletData['balance_sats'].toString(),
-        network: walletData['network'],
-       // sp_address: walletData['sp_address'],
-        //sp_scan_pubkey: walletData['sp_scan_pubkey'],
-        //sp_spend_pubkey: walletData['sp_spend_pubkey'],
-        type: WalletType.bitcoin,
-        walletn_name: event.walletName
-        
-      );
-      debugPrint('wallet data $userData');
+  emit(CreateBitcoinLoadingState());
+  try {
+    final Network network = Network.Testnet;
+    final bool isOnline = await checkInternetConnection(); // implement this
+    final SpWallet walletApi = SpWallet(api);
 
-      final encryptedMnemonic = await encryptData(walletData['mnemonic'] ?? '');
-      await _secureStorage.write(
-        key: 'userBitcoinwallet',
-        value: jsonEncode({
-          'bitcoin_mnemonic': encryptedMnemonic,
-          'bitcoin_address': walletData['bitcoin_address'],
-          'balance_sats': walletData['balance_sats'],
-          //'sp_address': walletData['sp_address'],
-          'network': walletData['network'],
-          'transaction_history': transactionHistory,
-          'passcode': null,
-          //"sp_scan_pubkey": walletData['sp_scan_pubkey'],
-        //  "sp_spend_pubkey": walletData['sp_spend_pubkey'],
-          "wallet_name": event.walletName
-        }),
-      );
-      emit(CreateBitcoinsuccessState(userData));
-    } catch (e) {
-      emit(CreateBitcoinErrorState(message: "$e "));
-    }
+    final walletData = isOnline
+        ? await walletApi.createBitcoinWallet(network)     
+        : await walletApi.createBitcoinWalletOffline(network); 
+
+    print(walletData);
+
+    final transactionHistory =
+        (walletData['transaction_history'] as List<TransactionDetails>?)
+            ?.map(
+              (tx) => {
+                'txid': tx.txid,
+                'received': tx.received,
+                'sent': tx.sent,
+                'confirmations': tx.confirmationTime,
+              },
+            )
+            .toList() ?? [];
+
+    final userData = WalletData(
+      mnemonic: walletData['mnemonic'],
+      address: walletData['bitcoin_address'] ?? '', 
+      externalDescriptor: walletData['external_descriptor'],
+      internalDescriptor: walletData['internal_descriptor'],
+      transactionsHistory: transactionHistory,
+      balance: walletData['balance_sats']?.toString() ?? '0',
+      network: walletData['network'],
+      type: WalletType.bitcoin,
+      walletn_name: event.walletName,
+    );
+
+    final encryptedMnemonic = await encryptData(walletData['mnemonic'] ?? '');
+    await _secureStorage.write(
+      key: 'userBitcoinwallet',
+      value: jsonEncode({
+        'bitcoin_mnemonic': encryptedMnemonic,
+        'bitcoin_address': walletData['bitcoin_address'] ?? '',
+        'balance_sats': walletData['balance_sats'] ?? 0,
+        'network': walletData['network'],
+        'transaction_history': transactionHistory,
+        'passcode': null,
+        "wallet_name": event.walletName,
+      }),
+    );
+
+    emit(CreateBitcoinsuccessState(userData));
+  } catch (e) {
+    emit(CreateBitcoinErrorState(message: "$e "));
   }
+}
+
 
   FutureOr<void> _restoreBitcoinWallet(
     RestorebitcoinWalletEvent event,

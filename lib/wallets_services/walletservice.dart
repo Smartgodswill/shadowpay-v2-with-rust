@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:bdk_flutter/bdk_flutter.dart';
 import '../bridge_definition.dart';
 
@@ -7,77 +8,83 @@ class SpWallet {
   static Blockchain? _electrumBlockchain;
   SpWallet(this._api);
 
-  Future<Blockchain> initBlockchain(
-    Network network, {
-    int maxRetries = 5,
-  }) async {
-    if (_electrumBlockchain != null) return _electrumBlockchain!;
-  final servers = network == Network.Bitcoin
-    ? [
-        'ssl://electrum.blockstream.info:50002',
-        'ssl://electrum.emzy.de:50002',
-      ]
-    : [
-        'ssl://electrum.blockstream.info:60002',
-        'ssl://tn.not.fyi:55002',
-      ];
-
-    Exception? lastError;
-    for (int retry = 0; retry < maxRetries; retry++) {
-      for (final server in servers) {
-        try {
-          print('Trying Electrum: $server (attempt ${retry + 1})');
-          final bc = await Blockchain.create(
-            config: BlockchainConfig.electrum(
-              config: ElectrumConfig(
-                url: server,
-                socks5: null,
-                retry: 2,
-                timeout: 3,
-                stopGap: 1,
-                validateDomain: false,
-              ),
-            ),
-          );
-          _electrumBlockchain = bc;
-          print('Connected to Electrum: $server');
-          return bc;
-        } catch (e) {
-          print('Electrum failed for $server: $e');
-          lastError = Exception('Electrum $server: $e');
-          await Future.delayed(const Duration(milliseconds: 500));
-        }
-      }
-    
+  Future<bool> _isOnline() async {
+    try {
+      final result = await InternetAddress.lookup('google.com');
+      return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
+    } catch (_) {
+      return false;
     }
-    throw Exception(
-      'Electrum connection failed after $maxRetries retries. Last: ${lastError?.toString() ?? "Unknown"}. '
-      'Check network; try mainnet or offline mode for new wallets.',
-    );
+  }
+
+  Future<Blockchain> initBlockchain(Network network) async {
+    if (_electrumBlockchain != null) return _electrumBlockchain!;
+
+    final servers = network == Network.Bitcoin
+        ? [
+            'ssl://electrum1.bluewallet.io:443',
+            'ssl://electrum2.bluewallet.io:443',
+          ]
+        : [
+            'ssl://electrum.blockstream.info:60002',
+            'ssl://tn.not.fyi:55002',
+          ];
+
+    for (final server in servers) {
+      try {
+        print('Trying Electrum: $server');
+        final bc = await Blockchain.create(
+          config: BlockchainConfig.electrum(
+            config: ElectrumConfig(
+              url: server,
+              retry: 0,
+              timeout: 3,
+              stopGap: 1,
+              validateDomain: false,
+            ),
+          ),
+        );
+        _electrumBlockchain = bc;
+        return bc;
+      } catch (_) {
+        print('Failed Electrum server: $server');
+      }
+    }
+
+    throw Exception("Electrum connection failed");
   }
 
   Future<Map<String, dynamic>> createBitcoinWallet(Network network) async {
+    final isOnline = await _isOnline();
+    Map<String, dynamic> walletData;
+
+    if (isOnline) {
+      try {
+        walletData = await _createWalletOnline(network);
+      } catch (e) {
+        print("Electrum connection failed, creating wallet offline: $e");
+        walletData = await createBitcoinWalletOffline(network);
+      }
+    } else {
+      walletData = await createBitcoinWalletOffline(network);
+    }
+
+    return walletData;
+  }
+
+  /// --- ONLINE WALLET CREATION ---
+  Future<Map<String, dynamic>> _createWalletOnline(Network network) async {
     final blockchain = await initBlockchain(network);
     final isTestnet = network != Network.Bitcoin;
 
     final mnemonics = await Mnemonic.create(WordCount.Words12);
     final mnemonicString = mnemonics.asString();
 
-    final rootKey = await DescriptorSecretKey.create(
-      network: network,
-      mnemonic: mnemonics,
-    );
-
+    final rootKey = await DescriptorSecretKey.create(network: network, mnemonic: mnemonics);
     final spendPath = await DerivationPath.create(
       path: isTestnet ? "m/86'/1'/0'/0/0" : "m/86'/0'/0'/0/0",
     );
-    final scanPath = await DerivationPath.create(
-      path: isTestnet ? "m/86'/1'/0'/0/1" : "m/86'/0'/0'/0/1",
-    );
-
     final spendKey = await rootKey.derive(spendPath);
-    final scanKey = await rootKey.derive(scanPath);
-    final spendXpub = await spendKey.asString();
 
     final externalDescriptor = await Descriptor.newBip84(
       secretKey: spendKey,
@@ -97,53 +104,97 @@ class SpWallet {
       databaseConfig: DatabaseConfig.memory(),
     );
 
-   /*final spResult = await _api.spGenerateAddressFromMnemonic(
-      mnemonic: mnemonicString,
-      spendPath: isTestnet ? "m/86'/1'/0'/0/0" : "m/86'/0'/0'/0/0",
-      scanPath: isTestnet ? "m/86'/1'/0'/0/1" : "m/86'/0'/0'/0/1",
-      passphrase: "",
-      isTestnet: isTestnet,
-    );*/
-
-   /* if (!spResult.success || spResult.address == null) {
-      throw Exception('SP address generation failed: ${spResult.error}');
-    }
-    final spAddress = spResult.address!;*/
-
     try {
       print('Starting initial wallet sync...');
       await wallet.sync(blockchain);
       print('Initial sync complete.');
     } catch (e) {
-      print('Initial sync failed (will retry later): $e');
+      print('Initial sync failed (can be synced later): $e');
     }
 
     final balance = await wallet.getBalance();
-    final address = await wallet.getAddress(
-      addressIndex: AddressIndex.lastUnused(),
-    );
+    final address = await wallet.getAddress(addressIndex: AddressIndex.lastUnused());
     final txHistory = await wallet.listTransactions(true);
 
     final walletData = {
       'mnemonic': mnemonicString,
       'network': isTestnet ? 'testnet' : 'mainnet',
       'external_descriptor': await externalDescriptor.asString(),
-      "internal_descriptor": await internalDescriptor.asString(),
+      'internal_descriptor': await internalDescriptor.asString(),
       'balance_sats': balance.confirmed,
       'bitcoin_address': address.address,
       'transaction_history': txHistory,
-     // 'sp_address': spAddress.address,
-      //'sp_scan_pubkey': spAddress.scanPubkey,
-      //'sp_spend_pubkey': spAddress.spendPubkey,
     };
 
-    print(
-      ' Wallet Created Successfully:\n${const JsonEncoder.withIndent('  ').convert(walletData)}',
-    );
+    print('Wallet Created Successfully:\n${const JsonEncoder.withIndent('  ').convert(walletData)}');
+    return walletData;
+  }
+  Future<Map<String, dynamic>> createBitcoinWalletOffline(Network network) async {
+    final isTestnet = network != Network.Bitcoin;
+    final mnemonics = await Mnemonic.create(WordCount.Words12);
+    final mnemonicString = mnemonics.asString();
 
+    final rootKey = await DescriptorSecretKey.create(network: network, mnemonic: mnemonics);
+    final spendPath = await DerivationPath.create(
+      path: isTestnet ? "m/86'/1'/0'/0/0" : "m/86'/0'/0'/0/0",
+    );
+    final spendKey = await rootKey.derive(spendPath);
+
+    final externalDescriptor = await Descriptor.newBip84(
+      secretKey: spendKey,
+      network: network,
+      keychain: KeychainKind.External,
+    );
+    final internalDescriptor = await Descriptor.newBip84(
+      secretKey: spendKey,
+      network: network,
+      keychain: KeychainKind.Internal,
+    );
+    
+
+    final walletData = {
+      'mnemonic': mnemonicString,
+      'network': isTestnet ? 'testnet' : 'mainnet',
+      'external_descriptor': await externalDescriptor.asString(),
+      'internal_descriptor': await internalDescriptor.asString(),
+     
+    };
+
+    print('Offline wallet created:\n${const JsonEncoder.withIndent('  ').convert(walletData)}');
     return walletData;
   }
 
+  Future<Map<String, dynamic>> restoreBitcoinWalletOffline({
+    required Network network,
+    required String mnemonic,
+  }) async {
+    final isTestnet = network != Network.Bitcoin;
+    final mnemonicObj = await Mnemonic.fromString(mnemonic);
+
+    final descriptorSecretKey = await DescriptorSecretKey.create(network: network, mnemonic: mnemonicObj);
+    final externalDescriptor = await Descriptor.newBip84(
+      secretKey: descriptorSecretKey,
+      network: network,
+      keychain: KeychainKind.External,
+    );
+    final internalDescriptor = await Descriptor.newBip84(
+      secretKey: descriptorSecretKey,
+      network: network,
+      keychain: KeychainKind.Internal,
+    );
+
+    final walletData = {
+      'mnemonic': mnemonic,
+      'network': isTestnet ? 'testnet' : 'mainnet',
+      'external_descriptor': await externalDescriptor.asString(),
+      'internal_descriptor': await internalDescriptor.asString(),
+    };
+
+    print('Offline wallet restored:\n${const JsonEncoder.withIndent('  ').convert(walletData)}');
+    return walletData;
+  }
+
+  /// --- RESTORE WALLET (ONLINE SYNC) ---
   Future<Map<String, dynamic>> restoreBitcoinWallet({
     required Network network,
     required String mnemonic,
@@ -152,16 +203,13 @@ class SpWallet {
       final blockchain = await initBlockchain(network);
       final isTestnet = network != Network.Bitcoin;
 
-      // Reconstruct mnemonic
       final mnemonicObj = await Mnemonic.fromString(mnemonic);
 
-      // Create root descriptor secret key
       final descriptorSecretKey = await DescriptorSecretKey.create(
         network: network,
         mnemonic: mnemonicObj,
       );
 
-      // Derive external/internal descriptors
       final externalDescriptor = await Descriptor.newBip84(
         secretKey: descriptorSecretKey,
         network: network,
@@ -174,7 +222,6 @@ class SpWallet {
         keychain: KeychainKind.Internal,
       );
 
-      // Create wallet
       final wallet = await Wallet.create(
         descriptor: externalDescriptor,
         changeDescriptor: internalDescriptor,
@@ -182,27 +229,16 @@ class SpWallet {
         databaseConfig: DatabaseConfig.memory(),
       );
 
-      await wallet.sync(blockchain);
-      final balance = await wallet.getBalance();
-      final addressInfo = await wallet.getAddress(
-        addressIndex: AddressIndex.lastUnused(),
-      );
-      final txHistory = await wallet.listTransactions(true);
-      final spResult = await _api.spGenerateAddressFromMnemonic(
-        mnemonic: mnemonic,
-        spendPath: isTestnet ? "m/86'/1'/0'/0/0" : "m/86'/0'/0'/0/0",
-        scanPath: isTestnet ? "m/86'/1'/0'/0/1" : "m/86'/0'/0'/0/1",
-        passphrase: "",
-        isTestnet: isTestnet,
-      );
-
-      if (!spResult.success || spResult.address == null) {
-        throw Exception('SP address generation failed: ${spResult.error}');
+      try {
+        await wallet.sync(blockchain);
+      } catch (e) {
+        print('Sync failed (wallet restored offline): $e');
       }
 
-      final spAddress = spResult.address!;
+      final balance = await wallet.getBalance();
+      final addressInfo = await wallet.getAddress(addressIndex: AddressIndex.lastUnused());
+      final txHistory = await wallet.listTransactions(true);
 
-      // Build wallet data
       final walletData = {
         'mnemonic': mnemonic,
         'network': isTestnet ? 'testnet' : 'mainnet',
@@ -211,9 +247,6 @@ class SpWallet {
         'balance_sats': balance.confirmed,
         'bitcoin_address': addressInfo.address,
         'transaction_history': txHistory,
-        'sp_address': spAddress.address,
-        'sp_scan_pubkey': spAddress.scanPubkey,
-        'sp_spend_pubkey': spAddress.spendPubkey,
       };
 
       print(
@@ -223,10 +256,11 @@ class SpWallet {
       return walletData;
     } catch (e) {
       print('Error restoring wallet: $e');
-      rethrow; // propagate the error
+      rethrow;
     }
   }
 
+  // --- REST OF YOUR FUNCTIONS REMAIN UNCHANGED ---
   Future<List<ScannedOutput>> scanIncomingTransactions({
     required String scanPrivkeyHex,
     required String spendPubkeyHex,
@@ -250,9 +284,6 @@ class SpWallet {
       return [];
     }
   }
-
- 
-  // --- SILENT PAYMENT TRANSACTION FUNCTION ---
 
   Future<Map<String, dynamic>> previewTransaction({
     required String userMnemonic,
@@ -352,9 +383,7 @@ class SpWallet {
     try {
       final feeRate = await _electrumBlockchain!.estimateFee(targetBlocks);
       final rate = feeRate.asSatPerVb();
-      if (rate > 0) {
-        return rate;
-      }
+      if (rate > 0) return rate;
     } catch (e) {
       print(" Failed to fetch fee rate: $e");
     }
